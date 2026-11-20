@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "AI-DLC Test Engineering with Amazon Kiro IDE",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "output": "assets/diagrams/kpit-jlr/ai-dlc-flow.html"
+  },
+  "lanes": [
+    {
+      "id": "author",
+      "label": "AI Test Authoring"
+    }
+  ],
+  "mainPath": [
+    "req",
+    "kiro_ide",
+    "gherkin_gen",
+    "step_gen",
+    "peer_gate",
+    "commit"
+  ],
+  "nodes": [
+    {
+      "id": "req",
+      "lane": "author",
+      "col": 0,
+      "type": "external",
+      "label": "ECU Feature Req",
+      "sublabel": "JLR change package",
+      "tag": "step 1",
+      "width": 132
+    },
+    {
+      "id": "kiro_ide",
+      "lane": "author",
+      "col": 1,
+      "type": "frontend",
+      "label": "Amazon Kiro IDE",
+      "sublabel": "AI-DLC prompt context",
+      "tag": "step 2",
+      "width": 132
+    },
+    {
+      "id": "gherkin_gen",
+      "lane": "author",
+      "col": 2,
+      "type": "backend",
+      "label": "Gherkin Generator",
+      "sublabel": "drafts .feature scenarios",
+      "tag": "step 3",
+      "width": 132
+    },
+    {
+      "id": "step_gen",
+      "lane": "author",
+      "col": 3,
+      "type": "database",
+      "label": "Step-Def Stubs",
+      "sublabel": "Python & CAPL bindings",
+      "tag": "step 4",
+      "width": 132
+    },
+    {
+      "id": "peer_gate",
+      "lane": "author",
+      "col": 4,
+      "type": "security",
+      "label": "Test Lead Review",
+      "sublabel": "coverage & syntax audit",
+      "tag": "step 5",
+      "width": 132
+    },
+    {
+      "id": "commit",
+      "lane": "author",
+      "col": 5,
+      "type": "cloud",
+      "label": "GitLab Merge",
+      "sublabel": "version-controlled asset",
+      "tag": "step 6",
+      "width": 132
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "req",
+      "to": "kiro_ide",
+      "variant": "default"
+    },
+    {
+      "id": "e2",
+      "from": "kiro_ide",
+      "to": "gherkin_gen",
+      "variant": "default"
+    },
+    {
+      "id": "e3",
+      "from": "gherkin_gen",
+      "to": "step_gen",
+      "variant": "default"
+    },
+    {
+      "id": "e4",
+      "from": "step_gen",
+      "to": "peer_gate",
+      "variant": "default"
+    },
+    {
+      "id": "e5",
+      "from": "peer_gate",
+      "to": "commit",
+      "label": "approved",
+      "variant": "emphasis"
+    }
+  ]
+}

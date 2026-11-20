@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "BDD Automation: Gherkin to CANoe Execution",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "output": "assets/diagrams/kpit-jlr/bdd-pipeline.html"
+  },
+  "lanes": [
+    {
+      "id": "pipeline",
+      "label": "BDD Test Pipeline"
+    }
+  ],
+  "mainPath": [
+    "feature",
+    "parser",
+    "stepdef",
+    "capl",
+    "canoe",
+    "assert"
+  ],
+  "nodes": [
+    {
+      "id": "feature",
+      "lane": "pipeline",
+      "col": 0,
+      "type": "external",
+      "label": "Gherkin Feature",
+      "sublabel": "Given/When/Then specs",
+      "tag": "step 1",
+      "width": 132
+    },
+    {
+      "id": "parser",
+      "lane": "pipeline",
+      "col": 1,
+      "type": "backend",
+      "label": "Python Parser",
+      "sublabel": "extract steps & tables",
+      "tag": "step 2",
+      "width": 132
+    },
+    {
+      "id": "stepdef",
+      "lane": "pipeline",
+      "col": 2,
+      "type": "backend",
+      "label": "Step Definitions",
+      "sublabel": "reusable test bindings",
+      "tag": "step 3",
+      "width": 132
+    },
+    {
+      "id": "capl",
+      "lane": "pipeline",
+      "col": 3,
+      "type": "database",
+      "label": "CAPL Functions",
+      "sublabel": "CAN FD & I/O stimuli",
+      "tag": "step 4",
+      "width": 132
+    },
+    {
+      "id": "canoe",
+      "lane": "pipeline",
+      "col": 4,
+      "type": "messagebus",
+      "label": "CANoe Runtime",
+      "sublabel": "execute on HIL bench",
+      "tag": "step 5",
+      "width": 132
+    },
+    {
+      "id": "assert",
+      "lane": "pipeline",
+      "col": 5,
+      "type": "security",
+      "label": "Result Assertion",
+      "sublabel": "pass / fail verdicts",
+      "tag": "step 6",
+      "width": 132
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "feature",
+      "to": "parser",
+      "variant": "default"
+    },
+    {
+      "id": "e2",
+      "from": "parser",
+      "to": "stepdef",
+      "variant": "default"
+    },
+    {
+      "id": "e3",
+      "from": "stepdef",
+      "to": "capl",
+      "variant": "default"
+    },
+    {
+      "id": "e4",
+      "from": "capl",
+      "to": "canoe",
+      "variant": "default"
+    },
+    {
+      "id": "e5",
+      "from": "canoe",
+      "to": "assert",
+      "label": "verdict",
+      "variant": "emphasis"
+    }
+  ]
+}

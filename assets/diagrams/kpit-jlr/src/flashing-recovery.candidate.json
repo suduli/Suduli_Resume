@@ -1,0 +1,116 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "ECU Flashing & Bootloader Recovery Lifecycle",
+    "output": "assets/diagrams/kpit-jlr/flashing-recovery.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": [
+    "app_mode",
+    "diag_session",
+    "sec_unlocked",
+    "transfer",
+    "app_verified"
+  ],
+  "states": [
+    {
+      "id": "app_mode",
+      "type": "start",
+      "label": "Application Mode",
+      "sublabel": "default session 0x01",
+      "tag": "normal run",
+      "step": "01"
+    },
+    {
+      "id": "diag_session",
+      "type": "active",
+      "label": "Programming Session",
+      "sublabel": "UDS session 0x02",
+      "tag": "pre-programming",
+      "step": "02"
+    },
+    {
+      "id": "sec_unlocked",
+      "type": "active",
+      "label": "Security Unlocked",
+      "sublabel": "seed & key 0x27",
+      "tag": "level 1 auth",
+      "step": "03"
+    },
+    {
+      "id": "transfer",
+      "type": "active",
+      "label": "Image Download",
+      "sublabel": "0x34 req & 0x36 blocks",
+      "tag": "block streaming",
+      "step": "04"
+    },
+    {
+      "id": "app_verified",
+      "type": "success",
+      "label": "CRC & Reset",
+      "sublabel": "0x31 check & 0x11 reset",
+      "tag": "flash complete",
+      "step": "05"
+    },
+    {
+      "id": "brick_state",
+      "type": "failure",
+      "label": "Flash Aborted",
+      "sublabel": "power cut or timeout",
+      "tag": "corrupt state"
+    },
+    {
+      "id": "jtag_recovery",
+      "type": "decision",
+      "label": "Trace32 Recovery",
+      "sublabel": "JTAG base bootloader reflash",
+      "tag": "hardware rescue"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-app-diag",
+      "from": "app_mode",
+      "to": "diag_session",
+      "label": "0x10 02"
+    },
+    {
+      "id": "t-diag-sec",
+      "from": "diag_session",
+      "to": "sec_unlocked",
+      "label": "0x27 auth"
+    },
+    {
+      "id": "t-sec-trans",
+      "from": "sec_unlocked",
+      "to": "transfer",
+      "label": "0x34 / 0x36"
+    },
+    {
+      "id": "t-trans-verify",
+      "from": "transfer",
+      "to": "app_verified",
+      "label": "0x31 CRC"
+    },
+    {
+      "id": "t-trans-brick",
+      "from": "transfer",
+      "to": "brick_state",
+      "label": "failure"
+    },
+    {
+      "id": "t-brick-rec",
+      "from": "brick_state",
+      "to": "jtag_recovery",
+      "label": "JTAG sync"
+    },
+    {
+      "id": "t-rec-app",
+      "from": "jtag_recovery",
+      "to": "app_mode",
+      "label": "restored"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <title>My Work | Suduli Kumar Balabantaray - JLR HIL Validation</title>
+    <meta name="description" content="Technical walkthrough of automotive HIL validation for Jaguar Land Rover: Vector VT bench, Gherkin BDD automation, UDS flashing, Trace32 recovery, Kiara CI and AI-DLC.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://suduli-resume.vercel.app/assets/img/og-image.png">
+    <link rel="canonical" href="https://suduli-resume.vercel.app/work-jlr.html">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="My Work | Jaguar Land Rover (JLR) HIL Validation">
+    <meta property="og:description" content="Automotive HIL validation & test automation: Vector VT System, Python BDD, UDS flashing, Trace32 recovery and Kiara overnight CI regression.">
+    <meta property="og:url" content="https://suduli-resume.vercel.app/work-jlr.html">
+    <meta property="og:image" content="https://suduli-resume.vercel.app/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Suduli Kumar Balabantaray, automotive HIL and ECU test lead">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <script>
+        document.documentElement.classList.add('js');
+        (function () {
+            try {
+                document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/editorial.css">
+    <link rel="stylesheet" href="assets/css/my-work.css?v=3">
+</head>
+
+<body>
+    <header class="mw-top">
+        <div class="mw-top-inner">
+            <a class="mw-back" href="index.html#experience"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to resume</a>
+            <nav class="mw-chapters" aria-label="Chapters">
+                <a href="#bench">Bench</a>
+                <a href="#inputs">Inputs</a>
+                <a href="#preflight">Pre-Flight</a>
+                <a href="#flashing">Flashing</a>
+                <a href="#bdd">BDD Pipeline</a>
+                <a href="#regression">Regression</a>
+                <a href="#ai-dlc">AI-DLC</a>
+                <a href="#challenges">Challenges</a>
+            </nav>
+            <button class="mw-theme-toggle" id="mw-theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+                <i class="fas fa-sun" id="mw-theme-icon" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="mw-progress" id="mw-progress" aria-hidden="true"></div>
+    </header>
+
+    <main class="mw">
+        <!-- Hero -->
+        <section class="mw-hero" aria-labelledby="mw-title">
+            <div class="container">
+                <p class="eyebrow">Roles &amp; Responsibilities — KPIT / Jaguar Land Rover</p>
+                <h1 class="mw-title" id="mw-title">
+                    <span class="word" style="animation-delay:.05s">My</span>
+                    <span class="word" style="animation-delay:.2s">work</span>
+                    <span class="word" style="animation-delay:.35s">in</span><br>
+                    <span class="word" style="animation-delay:.5s">JLR</span>
+                    <span class="word" style="animation-delay:.65s">HIL</span>
+                    <span class="word" style="animation-delay:.8s">validation</span>
+                </h1>
+                <p class="mw-sub">Automotive ECU testing and automation for Jaguar Land Rover: Vector HIL environments, Python Gherkin frameworks, UDS flashing, Trace32 recovery, overnight CI regression and AI-assisted test authoring.</p>
+                <div class="mw-cta-row">
+                    <a class="mw-btn" href="#bench"><i class="fas fa-play" aria-hidden="true"></i> Start the walkthrough</a>
+                    <a class="mw-btn ghost" href="index.html#contact">Get in touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 Introduction -->
+        <section class="mw-chapter" aria-labelledby="intro-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">01 — Role Overview</p>
+                    <h2 id="intro-h">Test Lead, in one view</h2>
+                    <p>Leading safety-critical ECU functional and regression validation in Vector-based HIL environments for Jaguar Land Rover.</p>
+                </header>
+                <div class="mw-grid">
+                    <article class="mw-card reveal" style="--d:0ms">
+                        <span class="mw-icon"><i class="fas fa-id-badge" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Role</span>
+                        <h3>Suduli Kumar Balabantaray</h3>
+                        <p>Test Lead, Automotive Embedded HIL &amp; ECU Validation.</p>
+                    </article>
+                    <article class="mw-card reveal" style="--d:120ms">
+                        <span class="mw-icon"><i class="fas fa-car" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Assignment</span>
+                        <h3>Jaguar Land Rover (JLR)</h3>
+                        <p>Validation across Body, Chassis and Domain Control architectures.</p>
+                    </article>
+                    <article class="mw-card reveal" style="--d:240ms">
+                        <span class="mw-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Specialization</span>
+                        <h3>HIL &amp; BDD Automation</h3>
+                        <p>Vector VT System, Python Gherkin, UDS diagnostics and Kiara CI/CD loops.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Bench Architecture -->
+        <section id="bench" class="mw-chapter" aria-labelledby="bench-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">02 — Bench</p>
+                    <h2 id="bench-h">Vector HIL bench architecture</h2>
+                    <p>The host workstation controls the Vector VT System rack, network interfaces and Lauterbach Trace32 debugger through a central break-out box to the JLR ECU.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-jlr/hil-bench.html"
+                        src="assets/diagrams/kpit-jlr/hil-bench.html?theme=dark"
+                        title="Interactive JLR Vector HIL Validation Bench Architecture diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-jlr/hil-bench.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 03 Input Files & Dataflow -->
+        <section id="inputs" class="mw-chapter" aria-labelledby="inputs-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">03 — Inputs</p>
+                    <h2 id="inputs-h">Test asset ingestion &amp; dataflow</h2>
+                    <p>BDD feature files, ARXML/DBC matrices, flash packages and UDS databases are systematically verified on receipt before feeding test design and execution.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-jlr/inputs-dataflow.html"
+                        src="assets/diagrams/kpit-jlr/inputs-dataflow.html?theme=dark"
+                        title="Interactive JLR Test Asset Dataflow diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-jlr/inputs-dataflow.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 04 Pre-Flight Hardware Gate -->
+        <section id="preflight" class="mw-chapter" aria-labelledby="preflight-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">04 — Hardware</p>
+                    <h2 id="preflight-h">Pre-flight hardware gate</h2>
+                    <p>Three independent hardware branches are gated before execution: JTAG debugger synchronization, bus termination integrity, and VT System power rail calibration.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-jlr/hil-preflight.html"
+                        src="assets/diagrams/kpit-jlr/hil-preflight.html?theme=dark"
+                        title="Interactive HIL Bench Pre-Flight Gate workflow diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-jlr/hil-preflight.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 05 Flashing & Bootloader Recovery -->
+        <section id="flashing" class="mw-chapter" aria-labelledby="flashing-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">05 — Flashing &amp; Recovery</p>
+                    <h2 id="flashing-h">UDS programming and bootloader recovery</h2>
+                    <p>Automated software flashing through Corvos UDS sessions, with emergency Lauterbach Trace32 hardware JTAG recovery in the event of flashing aborts or corruptions.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-jlr/flashing-recovery.html"
+                        src="assets/diagrams/kpit-jlr/flashing-recovery.html?theme=dark"
+                        title="Interactive ECU Flashing and Bootloader Recovery lifecycle diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-jlr/flashing-recovery.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 06 BDD Test Automation Pipeline -->
+        <section id="bdd" class="mw-chapter" aria-labelledby="bdd-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">06 — Automation</p>
+                    <h2 id="bdd-h">Gherkin BDD to CANoe execution pipeline</h2>
+                    <p>Human-readable BDD scenarios are parsed via custom Python tooling into reusable step definitions and mapped directly to CAPL stimulation blocks on the bench.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-jlr/bdd-pipeline.html"
+                        src="assets/diagrams/kpit-jlr/bdd-pipeline.html?theme=dark"
+                        title="Interactive BDD Automation workflow diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-jlr/bdd-pipeline.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 07 Overnight CI/CD Regression Loop -->
+        <section id="regression" class="mw-chapter" aria-labelledby="reg-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">07 — Regression</p>
+                    <h2 id="reg-h">Overnight regression loop with Kiara &amp; Xray</h2>
+                    <p>Nightly GitLab schedules trigger Kiara test orchestration across the HIL racks, evaluating results and synchronizing pass/fail metrics and defect reports to Jira Xray.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-jlr/overnight-regression.html"
+                        src="assets/diagrams/kpit-jlr/overnight-regression.html?theme=dark"
+                        title="Interactive Kiara Overnight Automated Regression loop diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-jlr/overnight-regression.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 08 AI-DLC & Prompt Engineering -->
+        <section id="ai-dlc" class="mw-chapter" aria-labelledby="ai-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">08 — AI Innovation</p>
+                    <h2 id="ai-h">AI-DLC test authoring with Amazon Kiro IDE</h2>
+                    <p>Transforming complex vehicle feature specifications into verified Gherkin test scenarios and step-definition stubs using prompt engineering with a rigorous peer approval gate.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-jlr/ai-dlc-flow.html"
+                        src="assets/diagrams/kpit-jlr/ai-dlc-flow.html?theme=dark"
+                        title="Interactive AI-DLC Assisted Test Authoring workflow diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-jlr/ai-dlc-flow.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 09 Challenges -->
+        <section id="challenges" class="mw-chapter" aria-labelledby="ch-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">09 — Conclusion</p>
+                    <h2 id="ch-h">Engineering challenges in enterprise HIL</h2>
+                    <p>Key technical hurdles encountered in enterprise automotive validation, and how my team engineered around them.</p>
+                </header>
+                <div class="mw-grid mw-challenges">
+                    <article class="mw-card mw-challenge reveal" style="--d:0ms">
+                        <h3>HIL Bench Availability</h3>
+                        <p>Physical bench contention across distributed teams resolved via automated overnight batch orchestration through Kiara.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:100ms">
+                        <h3>Flashing Interruption Recovery</h3>
+                        <p>Eliminated bench downtime from bricked ECUs by scripting automated Trace32 JTAG base bootloader flashing sequences.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:200ms">
+                        <h3>BDD Step Reusability</h3>
+                        <p>Designed parametric Python step-definition abstractions to support multiple vehicle variants and architectures without duplication.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:300ms">
+                        <h3>Real-time Bus Determinism</h3>
+                        <p>Prevented signal jitter and dropped messages under heavy CAN FD and Ethernet bus loads through optimized CAPL buffer handlers.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:400ms">
+                        <h3>Flaky Test Isolation</h3>
+                        <p>Distinguished harness connector fatigue from true ECU firmware regression failures using automated signal logging triage routines.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:500ms">
+                        <h3>Requirements Traceability</h3>
+                        <p>Enforced bi-directional traceability between customer DOORS requirements, Gherkin feature files, and Jira Xray execution evidence.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Close / CTA -->
+        <section class="mw-close" aria-labelledby="close-h">
+            <div class="container reveal">
+                <h2 id="close-h">Thank you.</h2>
+                <p>Questions and technical discussions are welcome.</p>
+                <div class="mw-cta-row">
+                    <a class="mw-btn" href="index.html#contact"><i class="fas fa-envelope" aria-hidden="true"></i> Contact me</a>
+                    <a class="mw-btn ghost" href="my-work.html"><i class="fas fa-microchip" aria-hidden="true"></i> View DCU Walkthrough</a>
+                    <a class="mw-btn ghost" href="index.html#experience">Back to resume</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-wrap">
+            <div class="footer-grid">
+                <!-- Col 1: Bio & Status -->
+                <div class="footer-col footer-brand">
+                    <h3 class="footer-title">Suduli Kumar Balabantaray</h3>
+                    <p class="footer-tagline">Automotive Embedded Software Validation &amp; Test Lead specializing in HIL/SIL platforms, BDD test automation, and UDS diagnostics.</p>
+                    <div class="footer-status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Open to opportunities in the EU &amp; Globally</span>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div class="footer-col">
+                    <p class="footer-heading">Navigation</p>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#skills">Skills Explorer</a></li>
+                        <li><a href="index.html#experience">Experience</a></li>
+                        <li><a href="index.html#projects">Projects</a></li>
+                        <li><a href="index.html#achievements">Awards</a></li>
+                        <li><a href="index.html#recommendations">Testimonials</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Interactive Walkthroughs -->
+                <div class="footer-col">
+                    <p class="footer-heading">Interactive Walkthroughs</p>
+                    <ul class="footer-links">
+                        <li><a href="work-jlr.html"><i class="fas fa-car" aria-hidden="true"></i> JLR HIL Validation</a></li>
+                        <li><a href="my-work.html"><i class="fas fa-microchip" aria-hidden="true"></i> DCU System Testing</a></li>
+                        <li><a href="https://udssimulator.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-laptop-code" aria-hidden="true"></i> UDS Protocol Simulator</a></li>
+                        <li><a href="https://suduli.github.io/CAnalyzerAI/" target="_blank" rel="noopener noreferrer"><i class="fas fa-brain" aria-hidden="true"></i> CAnalyzerAI Demo</a></li>
+                        <li><a href="https://suduli.github.io/AI-ASIL-Analyser/" target="_blank" rel="noopener noreferrer"><i class="fas fa-shield-halved" aria-hidden="true"></i> AI-ASIL Analyser</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Connect & Resume -->
+                <div class="footer-col">
+                    <p class="footer-heading">Connect</p>
+                    <ul class="footer-links footer-contact-list">
+                        <li><a href="mailto:suduliray@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> suduliray@gmail.com</a></li>
+                        <li><a href="https://www.linkedin.com/in/suduli/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn Profile</a></li>
+                        <li><a href="https://github.com/suduli" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub Portfolio</a></li>
+                    </ul>
+                    <a class="footer-resume-btn" href="assets/data/Suduli_Resume.pdf" download="Suduli_Resume.pdf">
+                        <i class="fas fa-file-pdf" aria-hidden="true"></i> Download Resume
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; 2026 Suduli Kumar Balabantaray. All rights reserved. Built for Automotive Engineering.</p>
+                <div class="footer-back-to-top">
+                    <a href="#mw-title" aria-label="Back to top of page">
+                        <span>Back to top</span>
+                        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/features/my-work.js?v=4"></script>
+</body>
+
+</html>

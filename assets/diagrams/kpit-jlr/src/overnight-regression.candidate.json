@@ -1,0 +1,143 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Kiara Overnight Automated Regression Loop",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "output": "assets/diagrams/kpit-jlr/overnight-regression.html"
+  },
+  "lanes": [
+    {
+      "id": "exec",
+      "label": "Kiara CI Execution"
+    },
+    {
+      "id": "triage",
+      "label": "Triage & Feedback Loop"
+    }
+  ],
+  "mainPath": [
+    "trigger",
+    "kiara",
+    "hilrun",
+    "eval",
+    "xray"
+  ],
+  "nodes": [
+    {
+      "id": "trigger",
+      "lane": "exec",
+      "col": 0,
+      "type": "external",
+      "label": "Nightly Trigger",
+      "sublabel": "GitLab CI schedule",
+      "width": 132
+    },
+    {
+      "id": "kiara",
+      "lane": "exec",
+      "col": 1,
+      "type": "backend",
+      "label": "Kiara Runner",
+      "sublabel": "test suite dispatch",
+      "width": 132
+    },
+    {
+      "id": "hilrun",
+      "lane": "exec",
+      "col": 2,
+      "type": "messagebus",
+      "label": "Batch HIL Run",
+      "sublabel": "automated CANoe tests",
+      "width": 132
+    },
+    {
+      "id": "eval",
+      "lane": "exec",
+      "col": 3,
+      "type": "security",
+      "label": "All Passed?",
+      "sublabel": "regression check",
+      "tag": "gate",
+      "width": 132
+    },
+    {
+      "id": "xray",
+      "lane": "exec",
+      "col": 4,
+      "type": "cloud",
+      "label": "Publish to Xray",
+      "sublabel": "Jira test execution",
+      "width": 132
+    },
+    {
+      "id": "triage",
+      "lane": "triage",
+      "col": 3,
+      "type": "backend",
+      "label": "Defect Triage",
+      "sublabel": "trace signal logs",
+      "width": 132
+    },
+    {
+      "id": "retest",
+      "lane": "triage",
+      "col": 2,
+      "type": "messagebus",
+      "label": "Targeted Re-Run",
+      "sublabel": "isolated retry",
+      "width": 132
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-trig-kiara",
+      "from": "trigger",
+      "to": "kiara",
+      "variant": "default"
+    },
+    {
+      "id": "e-kiara-hil",
+      "from": "kiara",
+      "to": "hilrun",
+      "variant": "default"
+    },
+    {
+      "id": "e-hil-eval",
+      "from": "hilrun",
+      "to": "eval",
+      "variant": "default"
+    },
+    {
+      "id": "e-eval-xray",
+      "from": "eval",
+      "to": "xray",
+      "label": "pass",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-eval-triage",
+      "from": "eval",
+      "to": "triage",
+      "label": "fail",
+      "variant": "security",
+      "role": "branch"
+    },
+    {
+      "id": "e-triage-retest",
+      "from": "triage",
+      "to": "retest",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e-retest-eval",
+      "from": "retest",
+      "to": "eval",
+      "label": "re-tested",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ]
+}

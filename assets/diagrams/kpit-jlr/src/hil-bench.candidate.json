@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "JLR Vector HIL Validation Bench Architecture",
+    "output": "assets/diagrams/kpit-jlr/hil-bench.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "psu",
+      "type": "cloud",
+      "label": "Programmable PSU",
+      "sublabel": "12V / 13.5V rail",
+      "pos": [40, 40],
+      "size": [180, 70]
+    },
+    {
+      "id": "host_pc",
+      "type": "frontend",
+      "label": "Host Workstation",
+      "sublabel": "CANoe, Kiara & Corvos",
+      "pos": [40, 170],
+      "size": [180, 80]
+    },
+    {
+      "id": "vt_system",
+      "type": "backend",
+      "label": "Vector VT System",
+      "sublabel": "VT6104 & VT7001 modules",
+      "pos": [320, 40],
+      "size": [190, 75]
+    },
+    {
+      "id": "network_hw",
+      "type": "messagebus",
+      "label": "Vector VN Interface",
+      "sublabel": "VN1640A / VN5640 (CAN FD)",
+      "pos": [320, 145],
+      "size": [190, 75]
+    },
+    {
+      "id": "trace32",
+      "type": "database",
+      "label": "Lauterbach Trace32",
+      "sublabel": "JTAG debugger & flash",
+      "pos": [320, 250],
+      "size": [190, 75]
+    },
+    {
+      "id": "fiu_bob",
+      "type": "security",
+      "label": "Break-Out Box (BOB)",
+      "sublabel": "Fault insertion & harness",
+      "pos": [610, 145],
+      "size": [190, 75]
+    },
+    {
+      "id": "ecu_jlr",
+      "type": "backend",
+      "label": "JLR ECU Under Test",
+      "sublabel": "Target domain controller",
+      "pos": [890, 145],
+      "size": [180, 75]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "HIL Bench Setup",
+      "wraps": ["psu", "host_pc", "vt_system", "network_hw", "trace32", "fiu_bob"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "psu-vt",
+      "from": "psu",
+      "to": "vt_system",
+      "label": "DC power",
+      "variant": "dashed"
+    },
+    {
+      "id": "host-vt",
+      "from": "host_pc",
+      "to": "vt_system",
+      "label": "PCIe / Eth",
+      "variant": "default"
+    },
+    {
+      "id": "host-vn",
+      "from": "host_pc",
+      "to": "network_hw",
+      "label": "USB / Eth",
+      "variant": "default"
+    },
+    {
+      "id": "host-tr",
+      "from": "host_pc",
+      "to": "trace32",
+      "label": "USB",
+      "variant": "default"
+    },
+    {
+      "id": "vt-bob",
+      "from": "vt_system",
+      "to": "fiu_bob",
+      "label": "I/O simulation",
+      "variant": "emphasis"
+    },
+    {
+      "id": "vn-bob",
+      "from": "network_hw",
+      "to": "fiu_bob",
+      "label": "CAN FD / FlexRay",
+      "variant": "emphasis"
+    },
+    {
+      "id": "tr-bob",
+      "from": "trace32",
+      "to": "fiu_bob",
+      "label": "JTAG lines",
+      "variant": "default"
+    },
+    {
+      "id": "bob-ecu",
+      "from": "fiu_bob",
+      "to": "ecu_jlr",
+      "label": "Harness pinout",
+      "variant": "emphasis"
+    }
+  ]
+}

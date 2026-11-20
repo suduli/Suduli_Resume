@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "JLR Test Assets: Ingestion to HIL Execution",
+    "output": "assets/diagrams/kpit-jlr/inputs-dataflow.html",
+    "viewBox": [
+      980,
+      620
+    ],
+    "animation": "trace",
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    {
+      "label": "Client assets"
+    },
+    {
+      "label": "Parse & Validate"
+    },
+    {
+      "label": "Test Framework"
+    },
+    {
+      "label": "Target Execution"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "feature_files",
+      "type": "external",
+      "label": "BDD Feature Files",
+      "sublabel": "Gherkin scenarios",
+      "stage": 0,
+      "row": 0
+    },
+    {
+      "id": "arxml_dbc",
+      "type": "external",
+      "label": "ARXML & DBC",
+      "sublabel": "bus communications",
+      "stage": 0,
+      "row": 1
+    },
+    {
+      "id": "flash_pkg",
+      "type": "external",
+      "label": "Flash Package",
+      "sublabel": "S19 / HEX & ODX",
+      "stage": 0,
+      "row": 2
+    },
+    {
+      "id": "diag_spec",
+      "type": "external",
+      "label": "UDS CDD / ODX",
+      "sublabel": "diagnostic services",
+      "stage": 0,
+      "row": 3
+    },
+    {
+      "id": "val_bdd",
+      "type": "backend",
+      "label": "Python Parser",
+      "sublabel": "AST & syntax check",
+      "stage": 1,
+      "row": 0
+    },
+    {
+      "id": "val_net",
+      "type": "backend",
+      "label": "Matrix Check",
+      "sublabel": "signal consistency",
+      "stage": 1,
+      "row": 1
+    },
+    {
+      "id": "val_img",
+      "type": "backend",
+      "label": "Checksum Check",
+      "sublabel": "memory layout",
+      "stage": 1,
+      "row": 2
+    },
+    {
+      "id": "val_diag",
+      "type": "backend",
+      "label": "UDS DB Validate",
+      "sublabel": "DIDs & services",
+      "stage": 1,
+      "row": 3
+    },
+    {
+      "id": "step_defs",
+      "type": "backend",
+      "label": "Step Definitions",
+      "sublabel": "reusable glue code",
+      "stage": 2,
+      "row": 0
+    },
+    {
+      "id": "capl_sim",
+      "type": "database",
+      "label": "CAPL Functions",
+      "sublabel": "residual bus nodes",
+      "stage": 2,
+      "row": 1
+    },
+    {
+      "id": "corvos_cfg",
+      "type": "backend",
+      "label": "Corvos Flasher",
+      "sublabel": "programming scripts",
+      "stage": 2,
+      "row": 2
+    },
+    {
+      "id": "uds_engine",
+      "type": "backend",
+      "label": "Diagnostic Layer",
+      "sublabel": "automated suites",
+      "stage": 2,
+      "row": 3
+    },
+    {
+      "id": "bdd_exec",
+      "type": "messagebus",
+      "label": "BDD Automation",
+      "sublabel": "scenario execution",
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "canoe_env",
+      "type": "messagebus",
+      "label": "CANoe HIL Env",
+      "sublabel": "real-time simulation",
+      "stage": 3,
+      "row": 1
+    },
+    {
+      "id": "trace32_rec",
+      "type": "messagebus",
+      "label": "Trace32 Verify",
+      "sublabel": "bootloader & debug",
+      "stage": 3,
+      "row": 2
+    },
+    {
+      "id": "uds_val",
+      "type": "messagebus",
+      "label": "UDS Verification",
+      "sublabel": "DTC & service logs",
+      "stage": 3,
+      "row": 3
+    }
+  ],
+  "flows": [
+    {
+      "id": "f-feat-val",
+      "from": "feature_files",
+      "to": "val_bdd",
+      "label": "file"
+    },
+    {
+      "id": "f-val-step",
+      "from": "val_bdd",
+      "to": "step_defs",
+      "label": "parsed steps"
+    },
+    {
+      "id": "f-step-exec",
+      "from": "step_defs",
+      "to": "bdd_exec",
+      "label": "test cases"
+    },
+    {
+      "id": "f-arxml-val",
+      "from": "arxml_dbc",
+      "to": "val_net",
+      "label": "file"
+    },
+    {
+      "id": "f-val-capl",
+      "from": "val_net",
+      "to": "capl_sim",
+      "label": "signals"
+    },
+    {
+      "id": "f-capl-canoe",
+      "from": "capl_sim",
+      "to": "canoe_env",
+      "label": "bus sim"
+    },
+    {
+      "id": "f-flash-val",
+      "from": "flash_pkg",
+      "to": "val_img",
+      "label": "file"
+    },
+    {
+      "id": "f-val-corvos",
+      "from": "val_img",
+      "to": "corvos_cfg",
+      "label": "image"
+    },
+    {
+      "id": "f-corvos-trace",
+      "from": "corvos_cfg",
+      "to": "trace32_rec",
+      "label": "flash run"
+    },
+    {
+      "id": "f-diag-val",
+      "from": "diag_spec",
+      "to": "val_diag",
+      "label": "file"
+    },
+    {
+      "id": "f-val-uds",
+      "from": "val_diag",
+      "to": "uds_engine",
+      "label": "CDD/ODX"
+    },
+    {
+      "id": "f-uds-run",
+      "from": "uds_engine",
+      "to": "uds_val",
+      "label": "services"
+    }
+  ]
+}
