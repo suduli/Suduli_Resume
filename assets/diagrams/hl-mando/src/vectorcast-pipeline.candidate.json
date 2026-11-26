@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "VectorCAST Unit & Integration Testing Pipeline",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "output": "assets/diagrams/hl-mando/vectorcast-pipeline.html"
+  },
+  "lanes": [
+    {
+      "id": "design",
+      "label": "Test Design & Harness"
+    },
+    {
+      "id": "exec",
+      "label": "Execution & Coverage Gate"
+    }
+  ],
+  "mainPath": [
+    "srs",
+    "harness",
+    "testcases",
+    "run",
+    "mcdc",
+    "report"
+  ],
+  "nodes": [
+    {
+      "id": "srs",
+      "lane": "design",
+      "col": 0,
+      "type": "external",
+      "label": "SRS & Architecture",
+      "sublabel": "Radar & ACC logic specs",
+      "width": 132
+    },
+    {
+      "id": "harness",
+      "lane": "design",
+      "col": 1,
+      "type": "backend",
+      "label": "Harness & Stubs",
+      "sublabel": "VectorCAST & mock drivers",
+      "width": 132
+    },
+    {
+      "id": "testcases",
+      "lane": "design",
+      "col": 2,
+      "type": "backend",
+      "label": "Test Vectors",
+      "sublabel": "Boundary & fault injection",
+      "width": 132
+    },
+    {
+      "id": "run",
+      "lane": "exec",
+      "col": 3,
+      "type": "messagebus",
+      "label": "Batch Run",
+      "sublabel": "VectorCAST/C++ execution",
+      "width": 132
+    },
+    {
+      "id": "mcdc",
+      "lane": "exec",
+      "col": 4,
+      "type": "security",
+      "label": "98% MC/DC Gate",
+      "sublabel": "Condition pair verification",
+      "tag": "gate",
+      "width": 132
+    },
+    {
+      "id": "report",
+      "lane": "exec",
+      "col": 5,
+      "type": "cloud",
+      "label": "Coverage Audit",
+      "sublabel": "ISO 26262 & Jira metrics",
+      "width": 132
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-srs-harness",
+      "from": "srs",
+      "to": "harness",
+      "variant": "default"
+    },
+    {
+      "id": "e-harness-tc",
+      "from": "harness",
+      "to": "testcases",
+      "variant": "default"
+    },
+    {
+      "id": "e-tc-run",
+      "from": "testcases",
+      "to": "run",
+      "variant": "default"
+    },
+    {
+      "id": "e-run-mcdc",
+      "from": "run",
+      "to": "mcdc",
+      "label": "trace",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-mcdc-report",
+      "from": "mcdc",
+      "to": "report",
+      "label": "passed",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-mcdc-tc",
+      "from": "mcdc",
+      "to": "testcases",
+      "label": "gap retry",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ]
+}

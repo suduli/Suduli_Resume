@@ -19,7 +19,7 @@
       "id": "host_pc",
       "type": "frontend",
       "label": "Host Workstation",
-      "sublabel": "CANoe, Kiara & Corvos",
+      "sublabel": "CANoe, Behave & Corvos",
       "pos": [40, 170],
       "size": [180, 80]
     },

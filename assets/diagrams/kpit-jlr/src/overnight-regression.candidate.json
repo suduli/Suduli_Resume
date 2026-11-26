@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "Kiara Overnight Automated Regression Loop",
+    "title": "Automated Overnight HIL Regression Loop",
     "animation": "trace",
     "quality_profile": "showcase",
     "output": "assets/diagrams/kpit-jlr/overnight-regression.html"
@@ -10,7 +10,7 @@
   "lanes": [
     {
       "id": "exec",
-      "label": "Kiara CI Execution"
+      "label": "HIL CI Execution"
     },
     {
       "id": "triage",
@@ -19,7 +19,7 @@
   ],
   "mainPath": [
     "trigger",
-    "kiara",
+    "ci_orch",
     "hilrun",
     "eval",
     "xray"
@@ -35,12 +35,12 @@
       "width": 132
     },
     {
-      "id": "kiara",
+      "id": "ci_orch",
       "lane": "exec",
       "col": 1,
       "type": "backend",
-      "label": "Kiara Runner",
-      "sublabel": "test suite dispatch",
+      "label": "CI Orchestrator",
+      "sublabel": "catalogue suite dispatch",
       "width": 132
     },
     {
@@ -49,7 +49,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "Batch HIL Run",
-      "sublabel": "automated CANoe tests",
+      "sublabel": "CANoe execution on rig",
       "width": 132
     },
     {
@@ -67,8 +67,8 @@
       "lane": "exec",
       "col": 4,
       "type": "cloud",
-      "label": "Publish to Xray",
-      "sublabel": "Jira test execution",
+      "label": "Xray & Master Gate",
+      "sublabel": "reports & branch merge",
       "width": 132
     },
     {
@@ -86,20 +86,20 @@
       "col": 2,
       "type": "messagebus",
       "label": "Targeted Re-Run",
-      "sublabel": "isolated retry",
+      "sublabel": "isolated retry on rig",
       "width": 132
     }
   ],
   "edges": [
     {
-      "id": "e-trig-kiara",
+      "id": "e-trig-ci",
       "from": "trigger",
-      "to": "kiara",
+      "to": "ci_orch",
       "variant": "default"
     },
     {
-      "id": "e-kiara-hil",
-      "from": "kiara",
+      "id": "e-ci-hil",
+      "from": "ci_orch",
       "to": "hilrun",
       "variant": "default"
     },

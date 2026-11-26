@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Radar Sensor & ACC Control Architecture (LRR/MRR)",
+    "output": "assets/diagrams/hl-mando/radar-architecture.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "rf_frontend",
+      "type": "external",
+      "label": "77 GHz Radar Front-End",
+      "sublabel": "MMIC Tx/Rx & FMCW chirp",
+      "pos": [40, 40],
+      "size": [200, 75]
+    },
+    {
+      "id": "adc_dsp",
+      "type": "backend",
+      "label": "DSP Processing Core",
+      "sublabel": "2D-FFT & CFAR peak detection",
+      "pos": [40, 165],
+      "size": [200, 75]
+    },
+    {
+      "id": "tracker",
+      "type": "backend",
+      "label": "Radar Object Tracker",
+      "sublabel": "Kalman filtering & clustering",
+      "pos": [40, 290],
+      "size": [200, 75]
+    },
+    {
+      "id": "acc_controller",
+      "type": "backend",
+      "label": "ACC Decision Software",
+      "sublabel": "Target selection & headway control",
+      "pos": [320, 165],
+      "size": [210, 85]
+    },
+    {
+      "id": "safety_monitor",
+      "type": "security",
+      "label": "Safety Watchdog & Failsafe",
+      "sublabel": "ISO 26262 ASIL-D plausibility check",
+      "pos": [320, 290],
+      "size": [210, 75]
+    },
+    {
+      "id": "veh_can",
+      "type": "messagebus",
+      "label": "Vehicle CAN-FD Bus",
+      "sublabel": "500 kbps / 2 Mbps powertrain network",
+      "pos": [610, 165],
+      "size": [200, 85]
+    },
+    {
+      "id": "brake_ecu",
+      "type": "external",
+      "label": "Braking Controller (ESC)",
+      "sublabel": "Active deceleration & hydraulic pressure",
+      "pos": [880, 100],
+      "size": [205, 75]
+    },
+    {
+      "id": "engine_ecu",
+      "type": "external",
+      "label": "Engine Control Module (ECM)",
+      "sublabel": "Drive torque reduction & throttle cutoff",
+      "pos": [880, 230],
+      "size": [205, 75]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Radar Sensor Signal Chain",
+      "wraps": ["rf_frontend", "adc_dsp", "tracker"]
+    },
+    {
+      "kind": "region",
+      "label": "Adaptive Cruise Control SWC",
+      "wraps": ["acc_controller", "safety_monitor"]
+    },
+    {
+      "kind": "region",
+      "label": "Chassis & Powertrain Actuation",
+      "wraps": ["veh_can", "brake_ecu", "engine_ecu"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "rf-dsp",
+      "from": "rf_frontend",
+      "to": "adc_dsp",
+      "label": "Beat frequency signal",
+      "variant": "default"
+    },
+    {
+      "id": "dsp-tracker",
+      "from": "adc_dsp",
+      "to": "tracker",
+      "label": "Range, velocity, azimuth",
+      "variant": "emphasis"
+    },
+    {
+      "id": "tracker-acc",
+      "from": "tracker",
+      "to": "acc_controller",
+      "label": "Tracked object vector",
+      "variant": "emphasis"
+    },
+    {
+      "id": "acc-safety",
+      "from": "acc_controller",
+      "to": "safety_monitor",
+      "label": "Command plausibility",
+      "variant": "dashed"
+    },
+    {
+      "id": "acc-can",
+      "from": "acc_controller",
+      "to": "veh_can",
+      "label": "Torque/Decel request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "can-brake",
+      "from": "veh_can",
+      "to": "brake_ecu",
+      "label": "Target deceleration",
+      "variant": "emphasis"
+    },
+    {
+      "id": "can-engine",
+      "from": "veh_can",
+      "to": "engine_ecu",
+      "label": "Engine torque limit",
+      "variant": "emphasis"
+    }
+  ]
+}

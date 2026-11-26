@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Stellantis STLA Brain Zonal Architecture & dSPACE L3 Validation Bench",
+    "output": "assets/diagrams/kpit-stellantis/bcm-system.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "conan_pipeline",
+      "type": "cloud",
+      "label": "Conan & Artifactory CI",
+      "sublabel": "Platform builds & Conan packages",
+      "pos": [40, 40],
+      "size": [200, 75]
+    },
+    {
+      "id": "host_ecutest",
+      "type": "frontend",
+      "label": "ECU-TEST Workstation",
+      "sublabel": "Test execution & XAM mapping",
+      "pos": [40, 160],
+      "size": [200, 80]
+    },
+    {
+      "id": "dspace_sim",
+      "type": "backend",
+      "label": "dSPACE VEOS / ControlDesk",
+      "sublabel": "Virtual SUT deployment & XCP measurement",
+      "pos": [40, 280],
+      "size": [200, 85]
+    },
+    {
+      "id": "acu_orc",
+      "type": "security",
+      "label": "Airbag Controller (ORC)",
+      "sublabel": "Crash broadcast (<10ms determinism)",
+      "pos": [320, 40],
+      "size": [205, 75]
+    },
+    {
+      "id": "hpc_main",
+      "type": "security",
+      "label": "Central High-Performance Compute",
+      "sublabel": "L3 domain gateway & vehicle dynamics",
+      "pos": [320, 155],
+      "size": [205, 85]
+    },
+    {
+      "id": "psu",
+      "type": "cloud",
+      "label": "Programmable PSU / FIU",
+      "sublabel": "KL30/15 power & fault injection",
+      "pos": [320, 285],
+      "size": [205, 75]
+    },
+    {
+      "id": "zcu_cl",
+      "type": "backend",
+      "label": "Zone Control Unit — Cabin Left",
+      "sublabel": "Exterior lights, LIN SWC & doors",
+      "pos": [610, 40],
+      "size": [200, 80]
+    },
+    {
+      "id": "zcu_cr",
+      "type": "backend",
+      "label": "Zone Control Unit — Cabin Right",
+      "sublabel": "Thermal/HVAC & horn relay drive",
+      "pos": [610, 160],
+      "size": [200, 80]
+    },
+    {
+      "id": "zcu_rear",
+      "type": "backend",
+      "label": "Zone Control Unit — Rear",
+      "sublabel": "Rear lighting & trunk/fuel latch",
+      "pos": [610, 280],
+      "size": [200, 80]
+    },
+    {
+      "id": "hpc_ivi",
+      "type": "messagebus",
+      "label": "Cockpit HPC & Displays",
+      "sublabel": "Displays A-D, HUD & Cluster (ETH)",
+      "pos": [890, 40],
+      "size": [200, 80]
+    },
+    {
+      "id": "swc_switches",
+      "type": "external",
+      "label": "Steering Wheel Controls",
+      "sublabel": "LIN switch pods (25-35ms debounce)",
+      "pos": [890, 160],
+      "size": [200, 80]
+    },
+    {
+      "id": "horn_actuator",
+      "type": "external",
+      "label": "Dual-Tone Horn & Actuators",
+      "sublabel": "High-side relay & clamp diode",
+      "pos": [890, 280],
+      "size": [200, 80]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "STLA Brain Zonal Architecture — Validation Bench",
+      "wraps": ["acu_orc", "hpc_main", "psu", "zcu_cl", "zcu_cr", "zcu_rear", "hpc_ivi", "swc_switches", "horn_actuator"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "ci-dspace",
+      "from": "conan_pipeline",
+      "to": "dspace_sim",
+      "label": "Conan pkg & SUT binaries",
+      "variant": "dashed"
+    },
+    {
+      "id": "ecutest-dspace",
+      "from": "host_ecutest",
+      "to": "dspace_sim",
+      "label": "XAM / XIL API abstraction",
+      "variant": "emphasis"
+    },
+    {
+      "id": "dspace-hpc",
+      "from": "dspace_sim",
+      "to": "hpc_main",
+      "label": "XCP on 1000Base-T1 ETH",
+      "variant": "emphasis"
+    },
+    {
+      "id": "psu-hpc",
+      "from": "psu",
+      "to": "hpc_main",
+      "label": "KL30 / KL15 12V rails",
+      "variant": "dashed"
+    },
+    {
+      "id": "orc-hpc",
+      "from": "acu_orc",
+      "to": "hpc_main",
+      "label": "High-priority crash CAN-FD",
+      "variant": "emphasis"
+    },
+    {
+      "id": "hpc-zcu-cl",
+      "from": "hpc_main",
+      "to": "zcu_cl",
+      "label": "FD-CAN / 100Base-T1",
+      "variant": "emphasis"
+    },
+    {
+      "id": "hpc-zcu-cr",
+      "from": "hpc_main",
+      "to": "zcu_cr",
+      "label": "FD-CAN / 100Base-T1",
+      "variant": "emphasis"
+    },
+    {
+      "id": "hpc-zcu-rear",
+      "from": "hpc_main",
+      "to": "zcu_rear",
+      "label": "FD-CAN backbone",
+      "variant": "emphasis"
+    },
+    {
+      "id": "hpc-ivi",
+      "from": "hpc_main",
+      "to": "hpc_ivi",
+      "label": "1000Base-T1 Ethernet",
+      "variant": "emphasis"
+    },
+    {
+      "id": "swc-zcu",
+      "from": "swc_switches",
+      "to": "zcu_cl",
+      "label": "LIN 19.2 kbps bus",
+      "variant": "default"
+    },
+    {
+      "id": "zcu-horn",
+      "from": "zcu_cr",
+      "to": "horn_actuator",
+      "label": "High-side relay (KL30)",
+      "variant": "emphasis"
+    }
+  ]
+}

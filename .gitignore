@@ -4,6 +4,9 @@ bin-release/
 [Oo]bj/
 [Bb]in/
 *.delivery.json
+*.browser-check.json
+*.finalize.json
+*.finalize-summary.json
 
 # Other files and folders
 .settings/
@@ -20,6 +23,7 @@ build/
 *.apk
 
 # Temporary files
+assets/css/bento-redesign.css
 *.tmp
 *.temp
 *~

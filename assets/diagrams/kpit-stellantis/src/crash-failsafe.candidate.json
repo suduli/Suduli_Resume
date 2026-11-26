@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Stellantis BCM Crash Detection & Failsafe Sequence",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "output": "assets/diagrams/kpit-stellantis/crash-failsafe.html"
+  },
+  "lanes": [
+    {
+      "id": "safety_network",
+      "label": "Occupant Restraint Controller (ORC)"
+    },
+    {
+      "id": "bcm_actuation",
+      "label": "BCM Failsafe Actuation"
+    }
+  ],
+  "mainPath": [
+    "crash_detect",
+    "can_broadcast",
+    "bcm_arbitrate",
+    "hazard_unlock",
+    "fuel_cutoff",
+    "freeze_dtc"
+  ],
+  "nodes": [
+    {
+      "id": "crash_detect",
+      "lane": "safety_network",
+      "col": 0,
+      "type": "security",
+      "label": "Crash Impact",
+      "sublabel": "impact sensor event",
+      "tag": "event",
+      "width": 132
+    },
+    {
+      "id": "can_broadcast",
+      "lane": "safety_network",
+      "col": 1,
+      "type": "messagebus",
+      "label": "Crash Telegram",
+      "sublabel": "high-priority CAN-FD",
+      "tag": "signal",
+      "width": 132
+    },
+    {
+      "id": "bcm_arbitrate",
+      "lane": "bcm_actuation",
+      "col": 2,
+      "type": "backend",
+      "label": "BCM Arbitration",
+      "sublabel": "CRC & severity check",
+      "tag": "< 10ms",
+      "width": 132
+    },
+    {
+      "id": "hazard_unlock",
+      "lane": "bcm_actuation",
+      "col": 3,
+      "type": "external",
+      "label": "Hazard & Unlock",
+      "sublabel": "flash 2Hz & doors open",
+      "tag": "safety",
+      "width": 132
+    },
+    {
+      "id": "fuel_cutoff",
+      "lane": "bcm_actuation",
+      "col": 4,
+      "type": "database",
+      "label": "Fuel Cutoff",
+      "sublabel": "de-energize pump relay",
+      "tag": "fire prev",
+      "width": 132
+    },
+    {
+      "id": "freeze_dtc",
+      "lane": "bcm_actuation",
+      "col": 5,
+      "type": "cloud",
+      "label": "Latch Crash DTC",
+      "sublabel": "NVM lock & eCall trigger",
+      "tag": "locked",
+      "width": 132
+    }
+  ],
+  "edges": [
+    {
+      "from": "crash_detect",
+      "to": "can_broadcast",
+      "label": "squib fired"
+    },
+    {
+      "from": "can_broadcast",
+      "to": "bcm_arbitrate",
+      "label": "safety bus"
+    },
+    {
+      "from": "bcm_arbitrate",
+      "to": "hazard_unlock",
+      "label": "emergency cmd"
+    },
+    {
+      "from": "hazard_unlock",
+      "to": "fuel_cutoff",
+      "label": "isolate fuel"
+    },
+    {
+      "from": "fuel_cutoff",
+      "to": "freeze_dtc",
+      "label": "store log"
+    }
+  ]
+}

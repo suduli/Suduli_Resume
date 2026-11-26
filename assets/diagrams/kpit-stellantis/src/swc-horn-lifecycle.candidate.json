@@ -1,0 +1,122 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Stellantis SWC LIN Switch & Horn Activation Lifecycle",
+    "output": "assets/diagrams/kpit-stellantis/swc-horn-lifecycle.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": [
+    "standby_idle",
+    "switch_pressed",
+    "lin_frame_sent",
+    "bcm_command",
+    "horn_sounding"
+  ],
+  "states": [
+    {
+      "id": "standby_idle",
+      "type": "start",
+      "label": "Standby Mode",
+      "sublabel": "LIN quiescent sleep",
+      "tag": "quiescent",
+      "step": "01"
+    },
+    {
+      "id": "switch_pressed",
+      "type": "active",
+      "label": "Button Debounce",
+      "sublabel": "LIN switch event 30ms",
+      "tag": "debouncing",
+      "step": "02"
+    },
+    {
+      "id": "lin_frame_sent",
+      "type": "active",
+      "label": "LIN Broadcast",
+      "sublabel": "SWC to SCM frame",
+      "tag": "19.2 kbps",
+      "step": "03"
+    },
+    {
+      "id": "bcm_command",
+      "type": "active",
+      "label": "BCM Arbitration",
+      "sublabel": "validates relay drive",
+      "tag": "high-side driver",
+      "step": "04"
+    },
+    {
+      "id": "horn_sounding",
+      "type": "success",
+      "label": "Horn Sounding",
+      "sublabel": "dual-tone 400/500Hz",
+      "tag": "105dB active",
+      "step": "05"
+    },
+    {
+      "id": "stuck_inhibit",
+      "type": "failure",
+      "label": "Thermal Cutoff",
+      "sublabel": "inhibit after 10s press",
+      "tag": "relay protect"
+    },
+    {
+      "id": "release_reset",
+      "type": "decision",
+      "label": "Driver Release",
+      "sublabel": "de-assert switch input",
+      "tag": "recovery"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-idle-press",
+      "from": "standby_idle",
+      "to": "switch_pressed",
+      "label": "press event"
+    },
+    {
+      "id": "t-press-lin",
+      "from": "switch_pressed",
+      "to": "lin_frame_sent",
+      "label": "debounced"
+    },
+    {
+      "id": "t-lin-bcm",
+      "from": "lin_frame_sent",
+      "to": "bcm_command",
+      "label": "CAN bridge"
+    },
+    {
+      "id": "t-bcm-horn",
+      "from": "bcm_command",
+      "to": "horn_sounding",
+      "label": "relay closed"
+    },
+    {
+      "id": "t-horn-idle",
+      "from": "horn_sounding",
+      "to": "standby_idle",
+      "label": "normal release"
+    },
+    {
+      "id": "t-horn-stuck",
+      "from": "horn_sounding",
+      "to": "stuck_inhibit",
+      "label": "> 10s timeout"
+    },
+    {
+      "id": "t-stuck-rel",
+      "from": "stuck_inhibit",
+      "to": "release_reset",
+      "label": "switch opened"
+    },
+    {
+      "id": "t-rel-idle",
+      "from": "release_reset",
+      "to": "standby_idle",
+      "label": "re-armed"
+    }
+  ]
+}

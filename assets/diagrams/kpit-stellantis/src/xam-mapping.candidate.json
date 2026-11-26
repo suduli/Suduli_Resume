@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Stellantis XAM Signal Mapping & Test Abstraction",
+    "output": "assets/diagrams/kpit-stellantis/xam-mapping.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "ecutest_tests",
+      "type": "frontend",
+      "label": "ECU-TEST Packages",
+      "sublabel": "generic test logic",
+      "pos": [40, 50],
+      "size": [180, 75]
+    },
+    {
+      "id": "generic_signals",
+      "type": "database",
+      "label": "Abstract Signal Model",
+      "sublabel": "SWC, horn & crash DIDs",
+      "pos": [40, 160],
+      "size": [180, 75]
+    },
+    {
+      "id": "xam_engine",
+      "type": "backend",
+      "label": "XAM Mapping Engine",
+      "sublabel": "signal abstraction layer",
+      "pos": [320, 105],
+      "size": [190, 80]
+    },
+    {
+      "id": "platform_rules",
+      "type": "cloud",
+      "label": "Platform Profiles",
+      "sublabel": "CMP / STLA variant tables",
+      "pos": [320, 220],
+      "size": [190, 75]
+    },
+    {
+      "id": "hw_can_lin",
+      "type": "messagebus",
+      "label": "Vector VN Interface",
+      "sublabel": "CAN-FD & LIN buses",
+      "pos": [610, 40],
+      "size": [190, 75]
+    },
+    {
+      "id": "hw_daq_io",
+      "type": "database",
+      "label": "NI DAQ & Switch Cards",
+      "sublabel": "analog & digital stimulus",
+      "pos": [610, 145],
+      "size": [190, 75]
+    },
+    {
+      "id": "hw_psu_ctrl",
+      "type": "cloud",
+      "label": "Programmable DC Rail",
+      "sublabel": "battery & ignition voltage",
+      "pos": [610, 250],
+      "size": [190, 75]
+    },
+    {
+      "id": "target_harness",
+      "type": "backend",
+      "label": "Stellantis BCM & Harness",
+      "sublabel": "Target ECU under test",
+      "pos": [890, 145],
+      "size": [180, 80]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Test Automation Suite",
+      "wraps": ["ecutest_tests", "generic_signals"]
+    },
+    {
+      "kind": "region",
+      "label": "XAM Abstraction Layer",
+      "wraps": ["xam_engine", "platform_rules"]
+    },
+    {
+      "kind": "region",
+      "label": "Physical Test Bench I/O",
+      "wraps": ["hw_can_lin", "hw_daq_io", "hw_psu_ctrl"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c-tests-xam",
+      "from": "ecutest_tests",
+      "to": "xam_engine",
+      "label": "generic test calls",
+      "variant": "default"
+    },
+    {
+      "id": "c-signals-xam",
+      "from": "generic_signals",
+      "to": "xam_engine",
+      "label": "logical signals",
+      "variant": "default"
+    },
+    {
+      "id": "c-profiles-xam",
+      "from": "platform_rules",
+      "to": "xam_engine",
+      "label": "platform config",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-xam-can",
+      "from": "xam_engine",
+      "to": "hw_can_lin",
+      "label": "mapped frames",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-xam-daq",
+      "from": "xam_engine",
+      "to": "hw_daq_io",
+      "label": "discrete I/O",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-xam-psu",
+      "from": "xam_engine",
+      "to": "hw_psu_ctrl",
+      "label": "voltage curves",
+      "variant": "default"
+    },
+    {
+      "id": "c-can-target",
+      "from": "hw_can_lin",
+      "to": "target_harness",
+      "label": "bus physical layer",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-daq-target",
+      "from": "hw_daq_io",
+      "to": "target_harness",
+      "label": "pin stimulus",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-psu-target",
+      "from": "hw_psu_ctrl",
+      "to": "target_harness",
+      "label": "KL30/15 power",
+      "variant": "dashed"
+    }
+  ]
+}

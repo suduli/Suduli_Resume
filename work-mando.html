@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <title>My Work | Suduli Kumar Balabantaray - HL Mando Radar &amp; ACC Validation</title>
+    <meta name="description" content="Technical walkthrough of automotive radar software validation at HL Mando: 77 GHz LRR25/MRR30 sensors, VectorCAST/C++ unit and integration testing, 98% MC/DC code coverage, and ACC failsafe verification.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://suduli-resume.vercel.app/assets/img/og-image.png">
+    <link rel="canonical" href="https://suduli-resume.vercel.app/work-mando.html">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="My Work | HL Mando Radar &amp; ACC Software Validation">
+    <meta property="og:description" content="Automotive Radar and ACC software testing: VectorCAST/C++ test harnesses, driver stubbing, 98% MC/DC coverage per ISO 26262 ASIL-D, and 60% regression effort reduction.">
+    <meta property="og:url" content="https://suduli-resume.vercel.app/work-mando.html">
+    <meta property="og:image" content="https://suduli-resume.vercel.app/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Suduli Kumar Balabantaray, automotive embedded radar and ECU validation lead">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <script>
+        document.documentElement.classList.add('js');
+        (function () {
+            try {
+                document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/editorial.css">
+    <link rel="stylesheet" href="assets/css/my-work.css?v=3">
+</head>
+
+<body>
+    <header class="mw-top">
+        <div class="mw-top-inner">
+            <a class="mw-back" href="index.html#experience"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to resume</a>
+            <nav class="mw-chapters" aria-label="Chapters">
+                <a href="#architecture">Architecture</a>
+                <a href="#vectorcast">VectorCAST</a>
+                <a href="#mcdc">98% MC/DC</a>
+                <a href="#integration">Integration</a>
+                <a href="#regression">Regression</a>
+                <a href="#challenges">Challenges</a>
+            </nav>
+            <button class="mw-theme-toggle" id="mw-theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+                <i class="fas fa-sun" id="mw-theme-icon" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="mw-progress" id="mw-progress" aria-hidden="true"></div>
+    </header>
+
+    <main class="mw">
+        <!-- Hero -->
+        <section class="mw-hero" aria-labelledby="mw-title">
+            <div class="container">
+                <p class="eyebrow">Roles &amp; Responsibilities — HL Mando / Halla Group</p>
+                <h1 class="mw-title" id="mw-title">
+                    <span class="word" style="animation-delay:.05s">My</span>
+                    <span class="word" style="animation-delay:.2s">work</span>
+                    <span class="word" style="animation-delay:.35s">in</span><br>
+                    <span class="word" style="animation-delay:.5s">HL</span>
+                    <span class="word" style="animation-delay:.65s">Mando</span>
+                    <span class="word" style="animation-delay:.8s">Radar</span>
+                </h1>
+                <p class="mw-sub">Safety-critical automotive unit and integration validation for 77 GHz Long Range (LRR25) &amp; Mid Range (MRR30) radar sensors and Adaptive Cruise Control (ACC): VectorCAST/C++ test harnesses, driver stubbing, 98% MC/DC structural code coverage per ISO 26262 ASIL-D, and automated regression reducing manual testing effort by 60%.</p>
+                <div class="mw-cta-row">
+                    <a class="mw-btn" href="#architecture"><i class="fas fa-play" aria-hidden="true"></i> Start the walkthrough</a>
+                    <a class="mw-btn ghost" href="index.html#contact">Get in touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 Introduction -->
+        <section class="mw-chapter" aria-labelledby="intro-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">01 — Role Overview</p>
+                    <h2 id="intro-h">Senior Embedded Test Engineer, in one view</h2>
+                    <p>Leading safety-critical unit and integration testing of automotive radar software components, establishing automated VectorCAST regression pipelines, and enforcing ISO 26262 ASIL-D structural coverage standards.</p>
+                </header>
+                <div class="mw-grid">
+                    <article class="mw-card reveal" style="--d:0ms">
+                        <span class="mw-icon"><i class="fas fa-id-badge" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Role</span>
+                        <h3>Suduli Kumar Balabantaray</h3>
+                        <p>Senior Embedded Test Engineer at Mando Softtech India (Halla Group).</p>
+                    </article>
+                    <article class="mw-card reveal" style="--d:120ms">
+                        <span class="mw-icon"><i class="fas fa-radar" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Projects</span>
+                        <h3>LRR25 &amp; MRR30 Radar Sensors</h3>
+                        <p>77 GHz Long &amp; Mid Range Radar platforms, Adaptive Cruise Control (ACC), and Object Tracking SWCs.</p>
+                    </article>
+                    <article class="mw-card reveal" style="--d:240ms">
+                        <span class="mw-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Quality Metrics</span>
+                        <h3>98% MC/DC &amp; 60% Efficiency</h3>
+                        <p>Achieved 98% Modified Condition/Decision Coverage and cut manual testing cycles by 60% via automated regression.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Radar & ACC Architecture -->
+        <section id="architecture" class="mw-chapter" aria-labelledby="arch-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">02 — Architecture</p>
+                    <h2 id="arch-h">77 GHz radar sensor &amp; ACC control architecture</h2>
+                    <p>From 77 GHz MMIC chirp transmission and 2D-FFT Range-Doppler peak detection, to Kalman-filtered object clustering, ACC headway control decision logic, and vehicle CAN-FD deceleration requests.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/hl-mando/radar-architecture.html"
+                        src="assets/diagrams/hl-mando/radar-architecture.html?theme=dark"
+                        title="Interactive Radar Sensor &amp; ACC Architecture diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/hl-mando/radar-architecture.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 03 VectorCAST Test Harness & Driver Stubs -->
+        <section id="vectorcast" class="mw-chapter" aria-labelledby="vcast-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">03 — Unit Testing</p>
+                    <h2 id="vcast-h">VectorCAST/C++ test harness &amp; driver isolation</h2>
+                    <p>Isolating complex radar signal processing algorithms from low-level microcontroller drivers through automated VectorCAST test harnesses, header stubs, mock SPI/CAN registers, and parameterized input test vectors.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/hl-mando/vectorcast-pipeline.html"
+                        src="assets/diagrams/hl-mando/vectorcast-pipeline.html?theme=dark"
+                        title="Interactive VectorCAST Unit &amp; Integration Testing Pipeline diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/hl-mando/vectorcast-pipeline.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 04 98% MC/DC Coverage Gate -->
+        <section id="mcdc" class="mw-chapter" aria-labelledby="mcdc-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">04 — Safety Standard</p>
+                    <h2 id="mcdc-h">98% MC/DC structural coverage per ISO 26262</h2>
+                    <p>Rigorous verification of compound Boolean logic in ACC target arbitration: ensuring every individual condition independently affects the decision outcome without masking, satisfying ASIL-D structural verification criteria.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/hl-mando/mcdc-coverage.html"
+                        src="assets/diagrams/hl-mando/mcdc-coverage.html?theme=dark"
+                        title="Interactive ISO 26262 MC/DC Coverage &amp; Verification Pipeline diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/hl-mando/mcdc-coverage.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 05 Module Integration Testing -->
+        <section id="integration" class="mw-chapter" aria-labelledby="integ-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">05 — Integration</p>
+                    <h2 id="integ-h">Software module integration &amp; dynamic interfaces</h2>
+                    <p>Verifying cross-module data exchange between the radar target tracker and the ACC control module: validating struct packing, CAN signal endianness, floating-point to fixed-point scaling, and state machine transition guards.</p>
+                </header>
+                <div class="mw-grid">
+                    <article class="mw-card reveal" style="--d:0ms">
+                        <span class="mw-icon"><i class="fas fa-crosshairs" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Kinematics</span>
+                        <h3>Target State Vector</h3>
+                        <p>Range, range-rate (Doppler), azimuth angle, and elevation verified across multi-object dynamic track lists.</p>
+                    </article>
+                    <article class="mw-card reveal" style="--d:120ms">
+                        <span class="mw-icon"><i class="fas fa-route" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Control</span>
+                        <h3>Headway &amp; Time-to-Collision</h3>
+                        <p>Time-gap calculation, driver set-speed boundaries, and lead-vehicle cut-in deceleration requests validated under simulated maneuvers.</p>
+                    </article>
+                    <article class="mw-card reveal" style="--d:240ms">
+                        <span class="mw-icon"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Failsafe</span>
+                        <h3>Sensor Blockage &amp; Degradation</h3>
+                        <p>Radar radome snow/mud attenuation detection triggering graceful ACC disengagement and driver cluster warnings.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 Automated Regression -->
+        <section id="regression" class="mw-chapter" aria-labelledby="reg-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">06 — Automation</p>
+                    <h2 id="reg-h">Automated regression loop cutting effort by 60%</h2>
+                    <p>Replacing manual test execution with scheduled VectorCAST CLI regression batches, automatically parsing test result logs, isolating regressions, and updating Jira defect tracking tickets.</p>
+                </header>
+                <div class="mw-grid">
+                    <article class="mw-card reveal" style="--d:0ms">
+                        <span class="mw-icon"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Productivity</span>
+                        <h3>60% Effort Reduction</h3>
+                        <p>Automated test script execution eliminated redundant manual re-testing during iterative radar firmware releases.</p>
+                    </article>
+                    <article class="mw-card reveal" style="--d:120ms">
+                        <span class="mw-icon"><i class="fas fa-award" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Recognition</span>
+                        <h3>Spotlight Award Winner</h3>
+                        <p>Awarded the HL Mando Softtech Spotlight Award for test architecture excellence on the LRR25 &amp; MRR30 radar programs.</p>
+                    </article>
+                    <article class="mw-card reveal" style="--d:240ms">
+                        <span class="mw-icon"><i class="fas fa-code-branch" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Governance</span>
+                        <h3>Peer Reviews &amp; Work Allocation</h3>
+                        <p>Led test estimation, test case design reviews, and defect triage meetings across multidisciplinary software teams.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07 Challenges -->
+        <section id="challenges" class="mw-chapter" aria-labelledby="ch-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">07 — Engineering Hurdles</p>
+                    <h2 id="ch-h">Technical challenges in radar unit &amp; integration testing</h2>
+                    <p>Key architectural hurdles encountered during safety-critical radar software validation, and how my team solved them.</p>
+                </header>
+                <div class="mw-grid mw-challenges">
+                    <article class="mw-card mw-challenge reveal" style="--d:0ms">
+                        <h3>MC/DC Condition Masking</h3>
+                        <p>Complex ternary decisions in ACC target validation caused short-circuit logic masking. Re-architected test vector pairs to prove independent effect for every sub-condition.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:100ms">
+                        <h3>Floating-Point vs Fixed-Point Drift</h3>
+                        <p>Radar kinematic algorithms exhibited precision drift between host PC IEEE-754 floats and DSP fixed-point integer math. Calibrated strict epsilon tolerance envelopes.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:200ms">
+                        <h3>Driver Stub &amp; Register Desynchronization</h3>
+                        <p>Frequent radar base software (BSW) register map updates caused test harness failures. Created modular stub templates synchronized with the MCU header definitions.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:300ms">
+                        <h3>Multi-Target Doppler Clutter</h3>
+                        <p>Multiple radar reflections falling into identical velocity/range bins created ambiguity in object track creation. Built parameterized boundary tests verifying peak clustering.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:400ms">
+                        <h3>ACC Standstill &amp; Resume Timing</h3>
+                        <p>Follow-to-stop and lead-vehicle drive-off state machine transitions required millisecond-accurate timing validation to prevent inadvertent vehicle creep or abrupt deceleration.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:500ms">
+                        <h3>Compiler Optimization Interference</h3>
+                        <p>High optimization flags (-O3) in production builds eliminated unreachable defensive code branches. Structured testing into dual debug/instrumented and optimized release stages.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Close / CTA -->
+        <section class="mw-close" aria-labelledby="close-h">
+            <div class="container reveal">
+                <h2 id="close-h">Thank you.</h2>
+                <p>Questions and technical discussions are welcome.</p>
+                <div class="mw-cta-row">
+                    <a class="mw-btn" href="index.html#contact"><i class="fas fa-envelope" aria-hidden="true"></i> Contact me</a>
+                    <a class="mw-btn ghost" href="work-stellantis.html"><i class="fas fa-car-side" aria-hidden="true"></i> Stellantis Walkthrough</a>
+                    <a class="mw-btn ghost" href="work-jlr.html"><i class="fas fa-car" aria-hidden="true"></i> JLR HIL Walkthrough</a>
+                    <a class="mw-btn ghost" href="my-work.html"><i class="fas fa-microchip" aria-hidden="true"></i> DCU Walkthrough</a>
+                    <a class="mw-btn ghost" href="index.html#experience">Back to resume</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-wrap">
+            <div class="footer-grid">
+                <!-- Col 1: Bio & Status -->
+                <div class="footer-col footer-brand">
+                    <h3 class="footer-title">Suduli Kumar Balabantaray</h3>
+                    <p class="footer-tagline">Automotive Embedded Software Validation &amp; Test Lead specializing in HIL/SIL platforms, BDD test automation, and UDS diagnostics.</p>
+                    <div class="footer-status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Open to opportunities in the EU &amp; Globally</span>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div class="footer-col">
+                    <p class="footer-heading">Navigation</p>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#skills">Skills Explorer</a></li>
+                        <li><a href="index.html#experience">Experience</a></li>
+                        <li><a href="index.html#projects">Projects</a></li>
+                        <li><a href="index.html#achievements">Awards</a></li>
+                        <li><a href="index.html#recommendations">Testimonials</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Interactive Walkthroughs -->
+                <div class="footer-col">
+                    <p class="footer-heading">Interactive Walkthroughs</p>
+                    <ul class="footer-links">
+                        <li><a href="work-stellantis.html"><i class="fas fa-car-side" aria-hidden="true"></i> Stellantis STLA Brain Validation</a></li>
+                        <li><a href="work-jlr.html"><i class="fas fa-car" aria-hidden="true"></i> JLR HIL Validation</a></li>
+                        <li><a href="work-mando.html"><i class="fas fa-radar" aria-hidden="true"></i> HL Mando Radar &amp; ACC Testing</a></li>
+                        <li><a href="my-work.html"><i class="fas fa-microchip" aria-hidden="true"></i> DCU System Testing</a></li>
+                        <li><a href="https://udssimulator.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-laptop-code" aria-hidden="true"></i> UDS Protocol Simulator</a></li>
+                        <li><a href="https://suduli.github.io/CAnalyzerAI/" target="_blank" rel="noopener noreferrer"><i class="fas fa-brain" aria-hidden="true"></i> CAnalyzerAI Demo</a></li>
+                        <li><a href="https://suduli.github.io/AI-ASIL-Analyser/" target="_blank" rel="noopener noreferrer"><i class="fas fa-shield-halved" aria-hidden="true"></i> AI-ASIL Analyser</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Connect & Resume -->
+                <div class="footer-col">
+                    <p class="footer-heading">Connect</p>
+                    <ul class="footer-links footer-contact-list">
+                        <li><a href="mailto:suduliray@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> suduliray@gmail.com</a></li>
+                        <li><a href="https://www.linkedin.com/in/suduli/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn Profile</a></li>
+                        <li><a href="https://github.com/suduli" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub Portfolio</a></li>
+                    </ul>
+                    <a class="footer-resume-btn" href="assets/data/Suduli_Resume.pdf" download="Suduli_Resume.pdf">
+                        <i class="fas fa-file-pdf" aria-hidden="true"></i> Download Resume
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; 2026 Suduli Kumar Balabantaray. All rights reserved. Built for Automotive Engineering.</p>
+                <div class="footer-back-to-top">
+                    <a href="#mw-title" aria-label="Back to top of page">
+                        <span>Back to top</span>
+                        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/features/my-work.js?v=4"></script>
+</body>
+
+</html>

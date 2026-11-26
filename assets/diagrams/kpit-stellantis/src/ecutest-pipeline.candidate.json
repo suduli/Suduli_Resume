@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Stellantis ECU-TEST Automated Execution Pipeline",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "output": "assets/diagrams/kpit-stellantis/ecutest-pipeline.html"
+  },
+  "lanes": [
+    {
+      "id": "pipeline",
+      "label": "ECU-TEST Automated Validation Pipeline"
+    }
+  ],
+  "mainPath": [
+    "test_plan",
+    "xam_bind",
+    "stimulus",
+    "measure",
+    "evaluate",
+    "publish"
+  ],
+  "nodes": [
+    {
+      "id": "test_plan",
+      "lane": "pipeline",
+      "col": 0,
+      "type": "external",
+      "label": "Select Package",
+      "sublabel": "RQM test case link",
+      "tag": "step 1",
+      "width": 132
+    },
+    {
+      "id": "xam_bind",
+      "lane": "pipeline",
+      "col": 1,
+      "type": "backend",
+      "label": "Bind Signals",
+      "sublabel": "XAM mapping init",
+      "tag": "step 2",
+      "width": 132
+    },
+    {
+      "id": "stimulus",
+      "lane": "pipeline",
+      "col": 2,
+      "type": "messagebus",
+      "label": "Inject Stimuli",
+      "sublabel": "LIN SWC & CAN impact",
+      "tag": "step 3",
+      "width": 132
+    },
+    {
+      "id": "measure",
+      "lane": "pipeline",
+      "col": 3,
+      "type": "database",
+      "label": "Measure I/O",
+      "sublabel": "relay & bus response",
+      "tag": "step 4",
+      "width": 132
+    },
+    {
+      "id": "evaluate",
+      "lane": "pipeline",
+      "col": 4,
+      "type": "backend",
+      "label": "Evaluate Rules",
+      "sublabel": "timing & DTC checks",
+      "tag": "step 5",
+      "width": 132
+    },
+    {
+      "id": "publish",
+      "lane": "pipeline",
+      "col": 5,
+      "type": "cloud",
+      "label": "Publish Report",
+      "sublabel": "RQM sync & Jira logs",
+      "tag": "step 6",
+      "width": 132
+    }
+  ],
+  "edges": [
+    {
+      "from": "test_plan",
+      "to": "xam_bind",
+      "label": "load project"
+    },
+    {
+      "from": "xam_bind",
+      "to": "stimulus",
+      "label": "bench ready"
+    },
+    {
+      "from": "stimulus",
+      "to": "measure",
+      "label": "bus logging"
+    },
+    {
+      "from": "measure",
+      "to": "evaluate",
+      "label": "assert checks"
+    },
+    {
+      "from": "evaluate",
+      "to": "publish",
+      "label": "sync results"
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <title>My Work | Suduli Kumar Balabantaray - Stellantis STLA Brain Zonal Validation</title>
+    <meta name="description" content="Technical walkthrough of automotive STLA Brain Zonal Architecture validation for Stellantis: dSPACE L3 virtual bench, ECU-TEST automation, XAM signal mapping, IBM RQM & DOORS NG traceability, and multi-bus CAN-FD/Ethernet testing.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://suduli-resume.vercel.app/assets/img/og-image.png">
+    <link rel="canonical" href="https://suduli-resume.vercel.app/work-stellantis.html">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="My Work | Stellantis STLA Brain Zonal Validation &amp; dSPACE Automation">
+    <meta property="og:description" content="Automotive STLA Brain Zonal Architecture validation: dSPACE VEOS &amp; SCALEXIO L3 bench, ECU-TEST automation, XAM signal abstraction, IBM DOORS NG traceability, and multi-bus CAN-FD/Ethernet testing.">
+    <meta property="og:url" content="https://suduli-resume.vercel.app/work-stellantis.html">
+    <meta property="og:image" content="https://suduli-resume.vercel.app/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Suduli Kumar Balabantaray, automotive STLA Brain Zonal Validation lead">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <script>
+        document.documentElement.classList.add('js');
+        (function () {
+            try {
+                document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/editorial.css">
+    <link rel="stylesheet" href="assets/css/my-work.css?v=3">
+</head>
+
+<body>
+    <header class="mw-top">
+        <div class="mw-top-inner">
+            <a class="mw-back" href="index.html#experience"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to resume</a>
+            <nav class="mw-chapters" aria-label="Chapters">
+                <a href="#bcm">Zonal Bench</a>
+                <a href="#traceability">Traceability</a>
+                <a href="#xam">XAM Mapping</a>
+                <a href="#ecutest">ECU-TEST</a>
+                <a href="#crash">Crash Failsafe</a>
+                <a href="#swc">SWC &amp; Horn</a>
+                <a href="#triage">Defect Triage</a>
+                <a href="#challenges">Challenges</a>
+            </nav>
+            <button class="mw-theme-toggle" id="mw-theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+                <i class="fas fa-sun" id="mw-theme-icon" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="mw-progress" id="mw-progress" aria-hidden="true"></div>
+    </header>
+
+    <main class="mw">
+        <!-- Hero -->
+        <section class="mw-hero" aria-labelledby="mw-title">
+            <div class="container">
+                <p class="eyebrow">Roles &amp; Responsibilities — KPIT / Stellantis</p>
+                <h1 class="mw-title" id="mw-title">
+                    <span class="word" style="animation-delay:.05s">My</span>
+                    <span class="word" style="animation-delay:.2s">work</span>
+                    <span class="word" style="animation-delay:.35s">in</span><br>
+                    <span class="word" style="animation-delay:.5s">Stellantis</span>
+                    <span class="word" style="animation-delay:.65s">STLA</span>
+                    <span class="word" style="animation-delay:.8s">Brain</span>
+                </h1>
+                <p class="mw-sub">System validation for Stellantis STLA Brain Zonal Architecture (L3 Autonomous Platform): dSPACE VEOS &amp; ControlDesk virtual testbeds, automated SUT deployment pipelines, ECU-TEST automation cutting manual effort by 40%, XAM signal abstraction, and IBM DOORS NG &amp; RQM traceability across a multi-bus CAN-FD, Ethernet, and LIN network.</p>
+                <div class="mw-cta-row">
+                    <a class="mw-btn" href="#bcm"><i class="fas fa-play" aria-hidden="true"></i> Start the walkthrough</a>
+                    <a class="mw-btn ghost" href="index.html#contact">Get in touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 Introduction -->
+        <section class="mw-chapter" aria-labelledby="intro-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">01 — Role Overview</p>
+                    <h2 id="intro-h">Test Lead, in one view</h2>
+                    <p>Leading STLA Brain Zonal Architecture validation across Zone Control Units (Cabin Left, Cabin Right, Rear), a central high-performance compute platform, crash detection systems, and automated dSPACE/ECU-TEST pipelines.</p>
+                </header>
+                <div class="mw-grid">
+                    <article class="mw-card reveal" style="--d:0ms">
+                        <span class="mw-icon"><i class="fas fa-id-badge" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Role</span>
+                        <h3>Suduli Kumar Balabantaray</h3>
+                        <p>Test Lead &amp; System Validation Specialist at KPIT Technologies.</p>
+                    </article>
+                    <article class="mw-card reveal" style="--d:120ms">
+                        <span class="mw-icon"><i class="fas fa-car" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Assignment</span>
+                        <h3>Stellantis STLA Brain — Zonal EEA</h3>
+                        <p>Zone Control Units (Cabin Left, Cabin Right, Rear), Central High-Performance Compute, and Cockpit Electronics.</p>
+                    </article>
+                    <article class="mw-card reveal" style="--d:240ms">
+                        <span class="mw-icon"><i class="fas fa-stopwatch-20" aria-hidden="true"></i></span>
+                        <span class="mw-tag">Efficiency Gain</span>
+                        <h3>40% Effort Reduction</h3>
+                        <p>Cut manual test execution by 40% via ECU-TEST; XAM mapping reduced setup time by 30%.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Zonal Bench Architecture -->
+        <section id="bcm" class="mw-chapter" aria-labelledby="bcm-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">02 — Bench</p>
+                    <h2 id="bcm-h">STLA Brain Zonal &amp; dSPACE L3 validation bench</h2>
+                    <p>Virtual (SIL) and HIL validation architecture: the ECU-TEST workstation drives dSPACE VEOS/ControlDesk via XAM signal abstraction, stimulating Zone Control Units (Cabin Left, Cabin Right, Rear) across a multi-bus CAN-FD network, 100/1000Base-T1 Ethernet, and LIN sub-buses with automated SUT binary deployment.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-stellantis/bcm-system.html"
+                        src="assets/diagrams/kpit-stellantis/bcm-system.html?theme=dark"
+                        title="Interactive Stellantis STLA Brain Zonal &amp; dSPACE L3 Validation Architecture diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-stellantis/bcm-system.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 03 Requirements to Test Traceability Dataflow -->
+        <section id="traceability" class="mw-chapter" aria-labelledby="trace-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">03 — Traceability</p>
+                    <h2 id="trace-h">IBM DOORS NG to RQM bi-directional traceability</h2>
+                    <p>Customer functional specifications flow from DOORS Next Gen into IBM Rational Quality Manager test cases, compiling into ECU-TEST execution suites and verified audit trails.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-stellantis/traceability-dataflow.html"
+                        src="assets/diagrams/kpit-stellantis/traceability-dataflow.html?theme=dark"
+                        title="Interactive Requirements-to-Test Traceability Dataflow diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-stellantis/traceability-dataflow.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 04 XAM Signal Mapping -->
+        <section id="xam" class="mw-chapter" aria-labelledby="xam-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">04 — Abstraction</p>
+                    <h2 id="xam-h">XAM signal mapping &amp; hardware decoupling</h2>
+                    <p>ECU-TEST test packages reference abstract signal definitions decoupled from physical pinouts, cutting multi-variant bench reconfiguration time by 30%.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-stellantis/xam-mapping.html"
+                        src="assets/diagrams/kpit-stellantis/xam-mapping.html?theme=dark"
+                        title="Interactive XAM Signal Mapping &amp; Test Abstraction diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-stellantis/xam-mapping.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 05 ECU-TEST Automated Pipeline -->
+        <section id="ecutest" class="mw-chapter" aria-labelledby="ecutest-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">05 — Automation</p>
+                    <h2 id="ecutest-h">ECU-TEST automated execution pipeline</h2>
+                    <p>Automated test packages bind XAM abstractions, inject CAN-FD, Ethernet, and LIN stimuli, monitor relay outputs and bus frames, evaluate tolerance criteria, and publish to IBM RQM.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-stellantis/ecutest-pipeline.html"
+                        src="assets/diagrams/kpit-stellantis/ecutest-pipeline.html?theme=dark"
+                        title="Interactive ECU-TEST Automated Execution Pipeline workflow diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-stellantis/ecutest-pipeline.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 06 Crash Failsafe Sequence -->
+        <section id="crash" class="mw-chapter" aria-labelledby="crash-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">06 — Safety Systems</p>
+                    <h2 id="crash-h">Crash detection &amp; emergency failsafe sequence</h2>
+                    <p>Under simulated vehicle impact, the Occupant Restraint Controller triggers the high-priority CAN-FD crash telegram via the central compute platform in under 10ms to trigger hazard flashers, unlock doors, isolate the fuel pump, and latch DTCs.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-stellantis/crash-failsafe.html"
+                        src="assets/diagrams/kpit-stellantis/crash-failsafe.html?theme=dark"
+                        title="Interactive Stellantis BCM Crash Detection &amp; Failsafe Sequence workflow diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-stellantis/crash-failsafe.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 07 SWC LIN & Horn Lifecycle -->
+        <section id="swc" class="mw-chapter" aria-labelledby="swc-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">07 — Actuation</p>
+                    <h2 id="swc-h">Steering wheel controls &amp; horn actuation lifecycle</h2>
+                    <p>From quiescent LIN sleep to debounced button presses, Zone Control Unit LIN master arbitration, relay actuation, and thermal inhibit protection to guard against continuously held horn switches.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-stellantis/swc-horn-lifecycle.html"
+                        src="assets/diagrams/kpit-stellantis/swc-horn-lifecycle.html?theme=dark"
+                        title="Interactive SWC LIN Switch &amp; Horn Activation Lifecycle diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-stellantis/swc-horn-lifecycle.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 08 Defect Triage & Resolution Loop -->
+        <section id="triage" class="mw-chapter" aria-labelledby="triage-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">08 — Quality Loop</p>
+                    <h2 id="triage-h">Defect triage &amp; resolution across 30+ vehicle functions</h2>
+                    <p>Rigorous issue isolation between harness electrical noise, gateway arbitration lag, and firmware defects—validating manufacturer patches before final sign-off.</p>
+                </header>
+                <figure class="mw-embed reveal" style="margin:0">
+                    <iframe class="mw-embed-frame" data-base="assets/diagrams/kpit-stellantis/defect-triage.html"
+                        src="assets/diagrams/kpit-stellantis/defect-triage.html?theme=dark"
+                        title="Interactive Defect Triage &amp; Resolution Loop workflow diagram" loading="lazy"></iframe>
+                    <figcaption class="mw-embed-caption">
+                        <span>Interactive diagram built with Archify.</span>
+                        <a href="assets/diagrams/kpit-stellantis/defect-triage.html" target="_blank" rel="noopener">Open full screen <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 09 Challenges -->
+        <section id="challenges" class="mw-chapter" aria-labelledby="ch-h">
+            <div class="container">
+                <header class="mw-chapter-head reveal">
+                    <p class="section-index">09 — Engineering Hurdles</p>
+                    <h2 id="ch-h">Technical challenges in body &amp; safety validation</h2>
+                    <p>Key architectural hurdles encountered during Stellantis system validation, and how my team solved them.</p>
+                </header>
+                <div class="mw-grid mw-challenges">
+                    <article class="mw-card mw-challenge reveal" style="--d:0ms">
+                        <h3>Crash Telegram Timing Determinism</h3>
+                        <p>Safety regulations demand failsafe triggering within 10ms of crash broadcast. Verified timing tolerances under 95% CAN-FD bus load injection.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:100ms">
+                        <h3>Multi-Platform XAM Abstraction</h3>
+                        <p>Harmonized signal models across disparate vehicle architectures (CMP vs STLA Medium) so that a single test package runs on multiple platform variants.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:200ms">
+                        <h3>LIN Switch Contact Bounce</h3>
+                        <p>Steering wheel control switches exhibited mechanical contact bounce. Calibrated software debounce windows (25–35ms) to prevent dropped or double-trigger events.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:300ms">
+                        <h3>Horn Inrush Current &amp; Relay Arcing</h3>
+                        <p>Dual-tone horn activation creates high inrush current spikes. Built automated test sweeps to verify high-side driver relay suppression and clamp diode integrity.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:400ms">
+                        <h3>DOORS-to-RQM Bidirectional Drift</h3>
+                        <p>Frequent OEM specification revisions risked requirement drift. Implemented automated RQM change impact analysis before executing regression passes.</p>
+                    </article>
+                    <article class="mw-card mw-challenge reveal" style="--d:500ms">
+                        <h3>Cross-ECU Sleep/Wake Synchronization</h3>
+                        <p>Spurious wakeups over LIN/CAN drained battery rails in low-power modes. Isolated and resolved partial networking wake-up bugs across body controllers.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Close / CTA -->
+        <section class="mw-close" aria-labelledby="close-h">
+            <div class="container reveal">
+                <h2 id="close-h">Thank you.</h2>
+                <p>Questions and technical discussions are welcome.</p>
+                <div class="mw-cta-row">
+                    <a class="mw-btn" href="index.html#contact"><i class="fas fa-envelope" aria-hidden="true"></i> Contact me</a>
+                    <a class="mw-btn ghost" href="work-jlr.html"><i class="fas fa-car" aria-hidden="true"></i> View JLR Walkthrough</a>
+                    <a class="mw-btn ghost" href="work-mando.html"><i class="fas fa-radar" aria-hidden="true"></i> View HL Mando Walkthrough</a>
+                    <a class="mw-btn ghost" href="my-work.html"><i class="fas fa-microchip" aria-hidden="true"></i> View DCU Walkthrough</a>
+                    <a class="mw-btn ghost" href="index.html#experience">Back to resume</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-wrap">
+            <div class="footer-grid">
+                <!-- Col 1: Bio & Status -->
+                <div class="footer-col footer-brand">
+                    <h3 class="footer-title">Suduli Kumar Balabantaray</h3>
+                    <p class="footer-tagline">Automotive Embedded Software Validation &amp; Test Lead specializing in HIL/SIL platforms, BDD test automation, and UDS diagnostics.</p>
+                    <div class="footer-status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Open to opportunities in the EU &amp; Globally</span>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div class="footer-col">
+                    <p class="footer-heading">Navigation</p>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#skills">Skills Explorer</a></li>
+                        <li><a href="index.html#experience">Experience</a></li>
+                        <li><a href="index.html#projects">Projects</a></li>
+                        <li><a href="index.html#achievements">Awards</a></li>
+                        <li><a href="index.html#recommendations">Testimonials</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Interactive Walkthroughs -->
+                <div class="footer-col">
+                    <p class="footer-heading">Interactive Walkthroughs</p>
+                    <ul class="footer-links">
+                        <li><a href="work-stellantis.html"><i class="fas fa-car-side" aria-hidden="true"></i> Stellantis STLA Brain Validation</a></li>
+                        <li><a href="work-jlr.html"><i class="fas fa-car" aria-hidden="true"></i> JLR HIL Validation</a></li>
+                        <li><a href="work-mando.html"><i class="fas fa-radar" aria-hidden="true"></i> HL Mando Radar &amp; ACC Testing</a></li>
+                        <li><a href="my-work.html"><i class="fas fa-microchip" aria-hidden="true"></i> DCU System Testing</a></li>
+                        <li><a href="https://udssimulator.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-laptop-code" aria-hidden="true"></i> UDS Protocol Simulator</a></li>
+                        <li><a href="https://suduli.github.io/CAnalyzerAI/" target="_blank" rel="noopener noreferrer"><i class="fas fa-brain" aria-hidden="true"></i> CAnalyzerAI Demo</a></li>
+                        <li><a href="https://suduli.github.io/AI-ASIL-Analyser/" target="_blank" rel="noopener noreferrer"><i class="fas fa-shield-halved" aria-hidden="true"></i> AI-ASIL Analyser</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Connect & Resume -->
+                <div class="footer-col">
+                    <p class="footer-heading">Connect</p>
+                    <ul class="footer-links footer-contact-list">
+                        <li><a href="mailto:suduliray@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> suduliray@gmail.com</a></li>
+                        <li><a href="https://www.linkedin.com/in/suduli/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn Profile</a></li>
+                        <li><a href="https://github.com/suduli" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub Portfolio</a></li>
+                    </ul>
+                    <a class="footer-resume-btn" href="assets/data/Suduli_Resume.pdf" download="Suduli_Resume.pdf">
+                        <i class="fas fa-file-pdf" aria-hidden="true"></i> Download Resume
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; 2026 Suduli Kumar Balabantaray. All rights reserved. Built for Automotive Engineering.</p>
+                <div class="footer-back-to-top">
+                    <a href="#mw-title" aria-label="Back to top of page">
+                        <span>Back to top</span>
+                        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/features/my-work.js?v=4"></script>
+</body>
+
+</html>

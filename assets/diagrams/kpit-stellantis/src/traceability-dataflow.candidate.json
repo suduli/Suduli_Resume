@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Stellantis Requirements-to-Test Traceability & Execution Dataflow",
+    "output": "assets/diagrams/kpit-stellantis/traceability-dataflow.html",
+    "viewBox": [980, 620],
+    "animation": "trace",
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    {
+      "label": "Client Requirements"
+    },
+    {
+      "label": "Mapping & Abstraction"
+    },
+    {
+      "label": "Automation Suites"
+    },
+    {
+      "label": "HIL Target & Sign-off"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "doors_req",
+      "type": "external",
+      "label": "IBM DOORS NG",
+      "sublabel": "BCM functional specs",
+      "stage": 0,
+      "row": 0
+    },
+    {
+      "id": "can_lin_dbc",
+      "type": "external",
+      "label": "CAN & LIN Matrix",
+      "sublabel": "DBC, ARXML & LDF",
+      "stage": 0,
+      "row": 1
+    },
+    {
+      "id": "crash_spec",
+      "type": "external",
+      "label": "Safety Impact Spec",
+      "sublabel": "crash & horn logic",
+      "stage": 0,
+      "row": 2
+    },
+    {
+      "id": "acceptance_criteria",
+      "type": "external",
+      "label": "Quality Criteria",
+      "sublabel": "pass / fail thresholds",
+      "stage": 0,
+      "row": 3
+    },
+    {
+      "id": "rqm_linker",
+      "type": "backend",
+      "label": "IBM RQM Linker",
+      "sublabel": "traceability baseline",
+      "stage": 1,
+      "row": 0
+    },
+    {
+      "id": "xam_parser",
+      "type": "backend",
+      "label": "XAM Signal Mapper",
+      "sublabel": "platform abstraction",
+      "stage": 1,
+      "row": 1
+    },
+    {
+      "id": "safety_rules",
+      "type": "backend",
+      "label": "Safety Rule Engine",
+      "sublabel": "timing & inhibit gates",
+      "stage": 1,
+      "row": 2
+    },
+    {
+      "id": "log_analyzer",
+      "type": "backend",
+      "label": "Result Evaluator",
+      "sublabel": "signal & timing checks",
+      "stage": 1,
+      "row": 3
+    },
+    {
+      "id": "ecutest_pkg",
+      "type": "backend",
+      "label": "ECU-TEST Package",
+      "sublabel": "test cases & parameters",
+      "stage": 2,
+      "row": 0
+    },
+    {
+      "id": "bus_models",
+      "type": "database",
+      "label": "Restbus Models",
+      "sublabel": "simulated nodes & SWC",
+      "stage": 2,
+      "row": 1
+    },
+    {
+      "id": "failsafe_suite",
+      "type": "backend",
+      "label": "Failsafe Suite",
+      "sublabel": "hazard, unlock & cutoff",
+      "stage": 2,
+      "row": 2
+    },
+    {
+      "id": "jira_sync",
+      "type": "backend",
+      "label": "Jira Defect Syncer",
+      "sublabel": "automated issue logging",
+      "stage": 2,
+      "row": 3
+    },
+    {
+      "id": "hil_execution",
+      "type": "messagebus",
+      "label": "HIL Target Run",
+      "sublabel": "real-time execution",
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "bench_io",
+      "type": "messagebus",
+      "label": "Bench I/O Stimulus",
+      "sublabel": "CAN & LIN generation",
+      "stage": 3,
+      "row": 1
+    },
+    {
+      "id": "relay_verification",
+      "type": "messagebus",
+      "label": "Actuator Verify",
+      "sublabel": "horn relay & fuel cutoff",
+      "stage": 3,
+      "row": 2
+    },
+    {
+      "id": "rqm_audit",
+      "type": "messagebus",
+      "label": "RQM Audit Trail",
+      "sublabel": "bi-directional report",
+      "stage": 3,
+      "row": 3
+    }
+  ],
+  "flows": [
+    {
+      "id": "f-doors-rqm",
+      "from": "doors_req",
+      "to": "rqm_linker",
+      "label": "req import"
+    },
+    {
+      "id": "f-rqm-ecutest",
+      "from": "rqm_linker",
+      "to": "ecutest_pkg",
+      "label": "test mapping"
+    },
+    {
+      "id": "f-ecutest-hil",
+      "from": "ecutest_pkg",
+      "to": "hil_execution",
+      "label": "execute tests"
+    },
+    {
+      "id": "f-matrix-xam",
+      "from": "can_lin_dbc",
+      "to": "xam_parser",
+      "label": "signal db"
+    },
+    {
+      "id": "f-xam-models",
+      "from": "xam_parser",
+      "to": "bus_models",
+      "label": "mapped signals"
+    },
+    {
+      "id": "f-models-io",
+      "from": "bus_models",
+      "to": "bench_io",
+      "label": "bus frames"
+    },
+    {
+      "id": "f-crash-rules",
+      "from": "crash_spec",
+      "to": "safety_rules",
+      "label": "safety specs"
+    },
+    {
+      "id": "f-rules-failsafe",
+      "from": "safety_rules",
+      "to": "failsafe_suite",
+      "label": "test scenarios"
+    },
+    {
+      "id": "f-failsafe-relay",
+      "from": "failsafe_suite",
+      "to": "relay_verification",
+      "label": "relay trigger"
+    },
+    {
+      "id": "f-crit-analyzer",
+      "from": "acceptance_criteria",
+      "to": "log_analyzer",
+      "label": "criteria"
+    },
+    {
+      "id": "f-analyzer-jira",
+      "from": "log_analyzer",
+      "to": "jira_sync",
+      "label": "defects (30+)"
+    },
+    {
+      "id": "f-jira-audit",
+      "from": "jira_sync",
+      "to": "rqm_audit",
+      "label": "sign-off sync"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Stellantis Defect Triage & Integration Resolution Loop",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "output": "assets/diagrams/kpit-stellantis/defect-triage.html"
+  },
+  "lanes": [
+    {
+      "id": "validation",
+      "label": "HIL Test Engineering"
+    },
+    {
+      "id": "triage_fix",
+      "label": "Triage & OEM Collaboration"
+    }
+  ],
+  "mainPath": [
+    "test_failure",
+    "trace_extract",
+    "triage_board",
+    "jira_ticket",
+    "patch_deploy",
+    "verify_pass"
+  ],
+  "nodes": [
+    {
+      "id": "test_failure",
+      "lane": "validation",
+      "col": 0,
+      "type": "security",
+      "label": "Anomaly Flagged",
+      "sublabel": "ECU-TEST assertion fail",
+      "tag": "trigger",
+      "width": 132
+    },
+    {
+      "id": "trace_extract",
+      "lane": "validation",
+      "col": 1,
+      "type": "database",
+      "label": "Trace Capture",
+      "sublabel": "CAN & LIN bus dumps",
+      "tag": "logs",
+      "width": 132
+    },
+    {
+      "id": "triage_board",
+      "lane": "triage_fix",
+      "col": 2,
+      "type": "backend",
+      "label": "Root Cause Triage",
+      "sublabel": "bus timing vs logic",
+      "tag": "analysis",
+      "width": 132
+    },
+    {
+      "id": "jira_ticket",
+      "lane": "triage_fix",
+      "col": 3,
+      "type": "external",
+      "label": "ALM / Jira Issue",
+      "sublabel": "30+ defects logged",
+      "tag": "tracking",
+      "width": 132
+    },
+    {
+      "id": "patch_deploy",
+      "lane": "triage_fix",
+      "col": 4,
+      "type": "backend",
+      "label": "Deploy Patch",
+      "sublabel": "updated BCM flash build",
+      "tag": "fix",
+      "width": 132
+    },
+    {
+      "id": "verify_pass",
+      "lane": "validation",
+      "col": 5,
+      "type": "cloud",
+      "label": "Sign-off & Close",
+      "sublabel": "RQM audit & regression",
+      "tag": "verified",
+      "width": 132
+    }
+  ],
+  "edges": [
+    {
+      "from": "test_failure",
+      "to": "trace_extract",
+      "label": "extract logs"
+    },
+    {
+      "from": "trace_extract",
+      "to": "triage_board",
+      "label": "triage review"
+    },
+    {
+      "from": "triage_board",
+      "to": "jira_ticket",
+      "label": "log defect"
+    },
+    {
+      "from": "jira_ticket",
+      "to": "patch_deploy",
+      "label": "OEM software fix"
+    },
+    {
+      "from": "patch_deploy",
+      "to": "verify_pass",
+      "label": "re-flash & test"
+    },
+    {
+      "from": "verify_pass",
+      "to": "triage_board",
+      "label": "re-opened",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ]
+}
