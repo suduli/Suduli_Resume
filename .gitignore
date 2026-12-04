@@ -48,3 +48,6 @@ test-recommendation-summary.js
 .claude/
 skills-lock.json
 NUL
+
+# Wrangler local state
+.wrangler/
