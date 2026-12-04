@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://suduli-resume.vercel.app/sitemap.xml
+Sitemap: https://suduli-resume.suduli-office.workers.dev/sitemap.xml

@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://suduli-resume.vercel.app/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <loc>https://suduli-resume.suduli-office.workers.dev/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://suduli-resume.vercel.app/my-work.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <loc>https://suduli-resume.suduli-office.workers.dev/my-work.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://suduli-resume.vercel.app/work-jlr.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://suduli-resume.suduli-office.workers.dev/work-jlr.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://suduli-resume.vercel.app/work-stellantis.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://suduli-resume.suduli-office.workers.dev/work-stellantis.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://suduli-resume.vercel.app/work-mando.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://suduli-resume.suduli-office.workers.dev/work-mando.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
